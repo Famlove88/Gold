@@ -335,12 +335,82 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
 .dgrid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.dgrid2{grid-template-columns:1fr}#dshChart{min-height:220px;flex:0 0 220px}.kstrip{grid-template-columns:repeat(2,1fr)}.kc .kv{font-size:14.5px}.dr{flex-direction:column;gap:2px}.dr .dk{max-width:none}.dr .dv{text-align:right}.dr .dv small.sub{text-align:right}}
 </style>
+<style id="veCss">
+/* ============ v12.0 — محرّك القرار المثبت (الترند اليومي) ============ */
+#tabs button[data-t="engine"]{--acc:#22c55e}
+.ve-status{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.ve-status .chip{font-weight:700}
+.ve-status .chip b{direction:ltr;unicode-bidi:isolate}
+.ve-count{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.ve-count div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;min-width:0}
+.ve-count b{display:block;font-size:22px;font-weight:800;line-height:1.35}
+.ve-count small{display:block;font-size:11px;color:var(--muted);font-weight:700;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ve-count .on{border-color:var(--green)}.ve-count .on b{color:var(--green)}
+.ve-count .warn{border-color:var(--amber)}.ve-count .warn b{color:var(--amber)}
+.ve-count .bad{border-color:var(--red)}.ve-count .bad b{color:var(--red)}
+.ve-st{display:inline-block;min-width:78px;text-align:center;padding:3px 9px;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.4px;direction:ltr;white-space:nowrap}
+.ve-st.TRADE{background:var(--green);color:#04130a}
+.ve-st.HOLD{background:var(--blue);color:#fff}
+.ve-st.EXIT{background:var(--amber);color:#1a1200}
+.ve-st.STOP{background:var(--red);color:#fff}
+.ve-st.WAIT{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.ve-st.NOTRADE,.ve-st.NODATA{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.ve-acts{display:grid;gap:8px;margin-bottom:4px}
+.ve-act{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px 12px;display:grid;gap:4px;line-height:1.75}
+.ve-act.TRADE{border-color:var(--green)}.ve-act.EXIT{border-color:var(--amber)}.ve-act.STOP{border-color:var(--red)}
+.ve-act .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:15px}
+.ve-act .l{font-size:13px;color:var(--muted)}
+.ve-act .l b{color:var(--text)}
+.ve-n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* الأخضر والأحمر بيضلّوا ظاهرين جوّا سطور الإشارة والجدول (تحذير أحمر لازم يبيّن أحمر) */
+.ve-act .l b.pos,.ve-row .d b.pos{color:var(--green)}
+.ve-act .l b.neg,.ve-row .d b.neg{color:var(--red)}
+.ve-rows{display:grid;gap:6px}
+.ve-row{display:grid;grid-template-columns:104px 90px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.ve-row .s{font-weight:800}
+.ve-row .d{font-size:12.5px;color:var(--muted);line-height:1.7;min-width:0}
+.ve-row .d b{color:var(--text)}
+.ve-row .p{direction:ltr;font-weight:700;text-align:end;white-space:nowrap}
+.ve-row.dim{opacity:.72}
+.ve-tag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-inline-start:4px}
+.ve-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.ve-kv div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.ve-kv small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.ve-kv b{display:block;font-size:18px;font-weight:800;direction:ltr;text-align:start;line-height:1.5}
+.ve-kv span{display:block;font-size:11.5px;color:var(--muted)}
+.ve-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:8px}
+.ve-form label{display:grid;gap:3px;font-size:12px;color:var(--muted);font-weight:700}
+.ve-form input{width:140px;direction:ltr}
+.ve-list{margin:0;padding-inline-start:18px;line-height:1.9;font-size:13px}
+.ve-list li{margin-bottom:2px}
+.ve-recent{display:grid;gap:6px;margin-top:10px}
+.ve-recent>small{font-size:11.5px;color:var(--muted);font-weight:700}
+/* حركة الأيام الماضية: شارة مفرّغة، لتتميّز عن إشارة اليوم (الشارة المعبّاية). الهامش فيزيائي لأن الشارة نفسها ltr */
+.ve-recent .ve-st{min-width:0;padding:0 7px;font-size:11px;margin-left:6px;border:1px solid currentColor}
+.ve-recent .ve-st.TRADE{background:transparent;color:var(--green)}
+.ve-recent .ve-st.EXIT{background:transparent;color:var(--amber)}
+.ve-recent .ve-st.STOP{background:transparent;color:var(--red)}
+#veSizeOut{line-height:1.85}
+.ve-ctx{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;margin-top:8px;line-height:1.7}
+.ve-ctx b{color:var(--text)}
+.ve-ctx a{color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline}
+#veLedgerProg b{background:var(--green)}
+@media(max-width:700px){
+  .ve-count{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ve-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ve-row{grid-template-columns:auto auto minmax(0,1fr)}
+  .ve-row .p{order:3;text-align:left}
+  .ve-row .d{order:4;grid-column:1/-1}
+}
+/* ستة أزرار بشريط الموبايل: خط أصغر بنقطة ليضلّوا مقروئين كلهم */
+@media(max-width:480px){#tabs button{font-size:11px;padding:8px 1px}}
+</style>
 </head>
 <body>
 
 <div id="top">
   <div class="tb">
-    <h1>FAM <span>Flow</span> <small style="font-size:10px;color:var(--muted);font-weight:400">v11.4 PRO</small></h1>
+    <h1>FAM <span>Flow</span> <small style="font-size:10px;color:var(--muted);font-weight:400">v12.1 PRO</small></h1>
     <select id="pairSel" style="direction:ltr"></select>
     <div class="stat"><small>السعر</small><b id="tPrice">—</b></div>
     <div class="stat"><small>24h</small><b id="tChg">—</b></div>
@@ -359,8 +429,9 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
   <div class="summary" id="summary">جاري قراءة السوق…</div>
 </div>
   <div id="tabs">
-    <div class="brand">FAM <span>Flow</span><small>منصّة قراءة السوق · v11.4</small></div>
+    <div class="brand">FAM <span>Flow</span><small>منصّة قراءة السوق · v12.1</small></div>
     <button class="active pri" data-t="home">🏠 الرئيسية</button>
+    <button class="pri" data-t="engine">✅ المحرّك</button>
     <button class="pri" data-t="read">📊 القراءة</button>
     <button data-t="flow">💧 السيولة</button>
     <button data-t="detail">🔬 التفاصيل</button>
@@ -376,9 +447,71 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
     <button id="moreBtn" class="morebtn" title="كل الأقسام">⋯ المزيد</button>
   </div>
 
+<!-- ============ v12.0: محرّك القرار المثبت ============ -->
+<div class="page" id="page-engine"><div class="grid">
+  <section class="card c12" id="veTop" data-title="قرار اليوم">
+    <div class="sec g">✅ محرّك القرار — الترند اليومي <small>الشراء مثبت بالاختبار · البيع غير مثبت فما إلو إشارة</small><button class="small" id="veRefresh" style="margin-inline-start:auto;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.25)">🔄 حدّث</button></div>
+    <div class="ve-status" id="veStatus"><span class="chip">عم جيب الشموع اليومية…</span></div>
+    <div class="ve-count" id="veCount"></div>
+    <div id="veActs"></div>
+    <div class="note">القرار بيتحدّث مرة باليوم، بعد إغلاق الشمعة اليومية (2 الصبح بتوقيت بيروت، و3 بالصيف). الدخول والخروج المرجعيين على <b>افتتاح اليوم</b> متل الاختبار. الشراء بعد الافتتاح بنفس اليوم مقاس: آخر النهار بدل الافتتاح نقّص المتوسط حوالي 15% وبقي إيجابي (قياس إضافي على صفقات الاختبار). بعد يوم الإشارة ما في قياس. <b>تجربة ورقية</b> — مش نصيحة مالية.</div>
+  </section>
+
+  <section class="card c12" id="veTable" data-title="الـ 13 عملة">
+    <div class="sec">📋 الـ 13 عملة <small>الحالة بعد آخر إغلاق يومي</small></div>
+    <div class="ve-rows" id="veRows"><div class="muted">بانتظار البيانات…</div></div>
+    <div class="note"><b class="ve-n">TRADE</b> ترند جديد بلّش: شراء على افتتاح اليوم · <b class="ve-n">HOLD</b> بالصفقة من يوم سابق (إذا ما دخلت بيومها، الدخول المتأخر مش مقاس) · <b class="ve-n">EXIT</b> الترند خلص: خروج على افتتاح اليوم · <b class="ve-n">STOP</b> السعر لمس الـ stop · <b class="ve-n">WAIT</b> الترند طالع بس دخوله فات، وما في رجعة جوّا نفس الترند · <b class="ve-n">NO TRADE</b> بلا ترند أو ترند نازل: برّا السوق.</div>
+  </section>
+
+  <section class="card c6" id="veSize" data-title="حجم الصفقة">
+    <div class="sec y">🧮 حجم الصفقة <small>مخاطرة صغيرة وثابتة لكل إشارة</small></div>
+    <div class="ve-form">
+      <label>حجم الحساب ($)<input type="number" id="veAcc" min="0" step="50" inputmode="decimal" placeholder="1500"></label>
+      <label>المخاطرة لكل صفقة (%)<input type="number" id="veRisk" min="0.05" max="5" step="0.05" inputmode="decimal" placeholder="0.5"></label>
+    </div>
+    <div id="veSizeOut" class="mini">اكتب حجم الحساب ليطلع حجم كل صفقة مع الإشارة.</div>
+    <div class="note">المسافة للـ stop هي <b>1R</b> (3 × ATR14 اليومي: حوالي 17% بالعملات و3.5% بالذهب). الكمية = مبلغ المخاطرة ÷ المسافة من سعر الشراء للـ stop، وبتنحسب على <b>السعر هلق</b> مش على الافتتاح اللي فات. لحدّ <b>0.75%</b> للصفقة الـ cash بيكفّي لكل الإشارات بلا رافعة، وفوقها ما بيكفّي. بالاختبار مرّت <b>31 خسارة ورا بعض</b>، وأسوأ تراجع كان <b>36R</b>: على 0.5% للصفقة يعني حوالي 18% من الحساب.</div>
+  </section>
+
+  <section class="card c6" id="veCert" data-title="القاعدة والشهادة">
+    <div class="sec p">📜 القاعدة والشهادة <small>قواعد v2.0 · مثبّتة قبل البيانات</small></div>
+    <ul class="ve-list">
+      <li><b>الترند اليومي طالع:</b> الإغلاق فوق EMA50 و EMA20 فوق EMA50.</li>
+      <li><b>الدخول:</b> اليوم اللي بيصير فيه الترند طالع → شراء على افتتاح اليوم التاني.</li>
+      <li><b>الـ stop:</b>&rlm; <span class="ve-n">3 × ATR14</span> تحت الدخول، وهالمسافة هي 1R. بالاختبار بيتنفّذ أول ما السعر يلمسه، يعني أمر stop محطوط من لحظة الشراء.</li>
+      <li><b>الخروج:</b> اليوم اللي بيخلص فيه الترند → على افتتاح اليوم التاني. وبعد الـ stop لازم ترند جديد.</li>
+      <li><b>التكاليف المحسوبة:</b> spot، رسوم 0.10% وانزلاق 0.02% لكل جهة.</li>
+    </ul>
+    <div class="ve-kv">
+      <div><small>صفقات الاختبار</small><b>745</b><span>13 عملة · 8.9 سنين</span></div>
+      <div><small>بلا أحسن 5 صفقات</small><b>+0.30R</b><span>الرقم اللي بتتوقّعه</span></div>
+      <div><small>الصفقات الرابحة</small><b>23%</b><span>الخاسرة −0.32R بالمعدل</span></div>
+      <div><small>من صفقة وحدة</small><b>59%</b><span>من كل الربح (DOGE 2021)</span></div>
+    </div>
+    <div class="note" id="veCertNote">الشراء حقّق الشروط السبعة المكتوبة قبل البيانات. البيع ما حقّقها، فالترند النازل معناه «برّا السوق». آخر سنتين بالاختبار طلعوا لا ربح ولا خسارة، ومرّ 763 يوم بلا قمة جديدة: الربح بييجي من طلعات قليلة وكبيرة، فلازم تنأخد <b>كل</b> الإشارات.</div>
+  </section>
+
+  <section class="card c12" id="veLedgerCard" data-title="سجل الإشارات">
+    <div class="sec a">🧾 سجل الإشارات — التجربة الورقية <small>بينكتب مرة وحدة وما بيتعدّل · على سعر الافتتاح متل الاختبار</small><button class="small" id="veCsv" style="margin-inline-start:auto;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.25)">⬇️ CSV</button></div>
+    <div class="ve-kv" id="veLedgerStats"></div>
+    <div class="prog" id="veLedgerProg"><b></b></div>
+    <div class="ve-rows" id="veLedgerRows"><div class="muted">بعد ما في إشارات مسجّلة. أول إشارة بتنكتب لحالها لما يبلّش ترند جديد.</div></div>
+    <div class="note">الهدف <b>30 إشارة مسكّرة</b> قبل أي مصاري حقيقية (من 5 لـ 7 أشهر حسب السوق). السجل محفوظ على جهازك وبيدخل بالنسخة الاحتياطية وبالمزامنة. «متأخرة» يعني البرنامج ما انفتح بيوم الإشارة فانكتبت بعدين.</div>
+  </section>
+
+  <section class="card c12" id="veHistCard" data-title="آخر صفقات القاعدة">
+    <div class="sec">🕰 آخر صفقات القاعدة <small>للسياق — قبل وبعد التفعيل، محسوبة من الشموع</small></div>
+    <div class="ve-rows" id="veHistRows"><div class="muted">بانتظار البيانات…</div></div>
+  </section>
+</div></div>
+
 <!-- ============ READ ============ -->
 <!-- ============ HOME DASHBOARD (v9) ============ -->
 <div class="page active" id="page-home"><div class="grid">
+  <section class="card c12" id="veHome" data-title="محرّك القرار المثبت">
+    <div class="sec g">✅ محرّك القرار المثبت <small>الترند اليومي · شراء بس · مثبت بالاختبار</small><button class="small" id="veHomeOpen" style="margin-inline-start:auto;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.25)">افتح المحرّك</button></div>
+    <div id="veHomeBox"><div class="muted">عم جيب الشموع اليومية…</div></div>
+  </section>
   <section class="card c12" id="homeHero" data-title="القراءة الآن">
     <div class="hero">
       <div>
@@ -389,6 +522,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
       </div>
       <div>
         <div class="rec" id="hRec"><div class="muted">بانتظار التوصية…</div></div>
+        <div class="ve-ctx">ℹ️ <b>سياق — غير مثبت.</b> هالتوصية تحليل من المؤشرات وما مرقت باختبار. الإشارة المثبتة الوحيدة: <a data-ve-open>✅ محرّك القرار</a>.</div>
         <div class="chips" style="margin-top:10px">
           <button class="bestbtn" id="pickBtn" title="بيحدّث كل المصادر (أخبار، حيتان، order book، OI، macro…) وبعدين بيمسح كل الـ watchlist وبيعطيك أفضل صفقة لأفضل عملة">🎯 حدّد صفقة</button><button class="small" id="bestBtn" title="مسح على البيانات المخزّنة بلا تحديث">🏆 مسح سريع</button><button class="info" data-i="pick" title="شو الفرق بين «حدّد صفقة» و«مسح سريع»؟" style="margin-inline-start:0">i</button><button class="primary" data-go="read|recCard">🧭 التوصية الكاملة</button><button data-go="read|scenCard">🌳 السيناريوهات</button><button data-go="trade|planCard">🎯 المخطّط</button><button data-go="track|trackCard">📋 صفقاتي</button><span class="chip" id="hWatched" style="display:none"></span>
         </div>
@@ -734,6 +868,7 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.5)}
 
 <!-- ============ TRADE ============ -->
 <div class="page" id="page-trade"><div class="grid">
+  <div class="c12"><div class="ve-ctx" style="margin-top:0">ℹ️ <b>سياق — غير مثبت.</b> هالتوصية تحليل من المؤشرات وما مرقت باختبار. الإشارة المثبتة الوحيدة: <a data-ve-open>✅ محرّك القرار</a>.</div></div>
   <section class="card c8" id="planCard">
     <h2>مخطّط الصفقة <small>من وين ندخل، وين الـ stop، وين الأهداف</small><button class="info" data-i="plan">i</button></h2>
     <div class="chips" style="margin-bottom:8px">
@@ -1707,7 +1842,7 @@ let CAL_ON=localStorage.getItem('fam_cal')!=='off',CG_KEY=localStorage.getItem('
 let AL={flip:localStorage.getItem('fam_al_flip')!=='off',fund:localStorage.getItem('fam_al_fund')!=='off',news:localStorage.getItem('fam_al_news')!=='off'};
 let lastSig=null,lastFlipAt=0,lastFundAlert=0;
 /* v5 state */
-const ENGINE_VERSION='11.4';
+const ENGINE_VERSION='12.1';
 /* v10.6: إذا مكتبة الـ chart ما تحمّلت (CDN واقف / offline) الصفحة بتكمّل بلا رسم بدل ما تموت كلها */
 if(typeof window.LightweightCharts==='undefined'){const mk=()=>{const p=new Proxy(function(){},{get:(t,k)=>k==='then'?undefined:k===Symbol.toPrimitive?()=>'':p,apply:()=>p});return p;};window.LightweightCharts={__stub:true,createChart:()=>mk()};}
 const W_DEFAULT={delta:22,mom:10,trend:15,div:15,oi:15,flow:12,fund:10,sf:10,taker:8,ob:6,top:6,liq:5,news:5,fng:4,prem:6,xfund:6,rot:6,chain:6,whale:6,macro:4};
@@ -3727,7 +3862,7 @@ function feeOf(tr,px,frac){const f=tr.fee!=null?tr.fee:(RK.fee||0);return f/100*
 function slipOf(tr){return (tr.slip!=null?tr.slip:(RK.slip||0))/100;}
 function openFill(tr,px,market){const m=tr.dir==='long'?1:-1;if(tr.fee==null)tr.fee=RK.fee||0;if(tr.slip==null)tr.slip=RK.slip||0;tr.entry=market?px*(1+m*slipOf(tr)):px;if(tr.risk>0&&Math.abs(tr.entry-tr.sl)>0)tr.qty=tr.risk/Math.abs(tr.entry-tr.sl);const f=feeOf(tr,tr.entry,1);tr.pnl=(tr.pnl||0)-f;tr.fees=(tr.fees||0)+f;}
 let RK=Object.assign({},RK_DEFAULT,(()=>{try{return JSON.parse(localStorage.getItem('fam_risk')||'{}');}catch(e){return{};}})());
-const CHANGELOG=[['11.4','الدليل بدل الرأي: 🎓 مستوى المحرّك /10 (خارج العيّنة) مع «تقييم شامل» لكل الـ watchlist × الأطر · حكم التاريخ على كل صفقة live (الاتجاه/نوع الدخول/وضع السوق/الجلسة الخسرانين بالاختبار = انتظار أو خصم بالـ Score) · الدخول Market بدّو شمعة تأكيد مقفولة مع delta موافق · الاختبار الخلفي بيطلّع نتيجة خارج العيّنة مع/بلا القواعد · السجل التاريخي صار بند بالـ checklist'],['11.3','درس صفقة الذهب (SHORT تحت قمم متساوية وطار السعر): 5 قواعد صلبة بالمحرّك — (1) ممنوع دخول ضدّ السيولة: لا بيع تحت قمم متساوية ولا شراء فوق قيعان متساوية (بيتحوّل لسيناريو 🎣) · (2) الزخم التراكمي (fThrust: 3 شموع ≥ 2.5×ATR أو 5 ≥ 3.5×ATR) عكس الاتجاه = انتظار · (3) كسر الهيكل الفوري: إغلاق فوق آخر قمة بيقلب الهيكل بلا انتظار 4 شموع · (4) عامل momentum جديد (وزن 10) بيعادل العوامل البطيئة · (5) veto الإطار الأكبر: 1h+4h عكس الصفقة = انتظار. كلها بالخطة المباشرة وأفضل صفقة وSetup finder والاختبار الخلفي والـ checklist'],['11.2','التصفيات 100% بلا worker: لمّا stream Binance محجوب من الشبكة، المتصفّح بيفتح stream Bybit (ثم OKX) مباشرة — تصفيات العملة المفتوحة + سياق 1h لكل الـ watchlist، مع تسمية المصدر بوضوح · تنبيه البديل مرّة وحدة بالجلسة · إعادة اتصال Binance بهدوء (كل دقيقة) لمّا تكون محجوبة'],['11.1','الداشبورد الاحترافي بالرئيسية: KPI حيّة + شارت مصغّر بالمستويات والخطة + التوصية والسيناريوهات مع checklist + السيولة والرافعة + المستويات والسيولة الراكدة + السياق (الأطر/الماكرو/on-chain/Options/الذهب) + المحاسبة والانضباط + التشغيل والتحديثات · مراجعة شاملة: شيل كود ميت، كل المراجع صارت index.html (CI/sw/worker)، جداول الموبايل بلا overflow، أزرار (i) ناقصة'],['11.0','الانضباط: 8 أنواع سيناريوهات (+ الكسر الكاذب للسيولة، الكسر + إعادة الاختبار) بشرط مشترك fCondHit للصفحة والـ worker · 🌳 اختبار أنواع السيناريوهات على التاريخ (بيدخل بالـ Trade Score وبيظهر تحت كل سيناريو) · 📋 checklist الأسس السبعة قبل كل دخول · مناطق 1h/4h على الشارت · فلتر سيولة (حجم 24h + spread) بالمسح والبوابة · 📆 المراجعة الأسبوعية'],['10.9','🛢️ النفط (WTI/Brent) وسندات أميركا (2Y/10Y/2s10s/TLT) بكرت Macro live + «مزاج الماكرو» (risk-on / risk-off / تضخّمي / هادي) للكريبتو وللذهب مع الأسباب والارتباطات + عامل macro (وزن 4) على 4h/1d والذهب بس · المصدر worker (stooq) أو مفتاح Alpha Vantage مجاني'],['10.8','🎨 الرسم الاحترافي على الشارت (مناطق دعم/مقاومة بقوّتها وصمودها، القاع الجديد والحد الأعلى HH/HL، الرينج/القناة، الخطة، السيولة، لوحة) من مستويات المحرّك نفسها · بدائل REST لمّا stream الفيوتشر محجوب (CVD/حيتان الفيوتشر) ودفتر الأوامر · التصفيات بحالة صادقة بدل $0 · on-chain بدون worker ولا key (RPC عام + TronGrid) · أوبشن SOL/XRP (USDC) وBTC كمزاج لباقي العملات · صحّة البيانات بتسمّي الواقع · الحدث بتوقيتك · التسجيل التلقائي شغّال افتراضياً + دقة backtest لكل عملة/إطار'],['10.7','🎯 «حدّد صفقة»: تحديث كل المصادر بـ checklist حيّ (مهلة 12 ث لكل خطوة) ثم مسح كامل وأفضل صفقة لأفضل عملة مع عمر البيانات + موبايل: header بسطرين (شريط chips بينزلق) وملخّص بسطرين بيتفتح بكبسة، والجداول ما بتنعصر (قراءة تدفّق السيولة بسطر كامل) + بوابة الجودة: الاحتمال المعايَر ≥ 55% (دون هيك «انتظار» + خطة احتياطية)، الرسوم + slippage ≤ 15% من 1R، دقة الاختبار الخلفي على العملة/الإطار ≥ 50% + معايرة لكل عملة+إطار لحالها (والمسح بيستعمل معايرة كل عملة) + «جودة البنية» بدل «الجودة» لأنها مش احتمال ربح'],['10.6','حزمة المخاطر والبنية: 🎲 تقرير Monte-Carlo (أسوأ تراجع 50/95/99%، سلاسل الخسائر، احتمال الإفلاس بـ 1%/2%، Kelly ونصّه) + 🧩 «أقصى صفقات بنفس الاتجاه» صار تعرّضاً فعلياً بالارتباط (30 يوم، الذهب = 0) + 📝 مراجعة الصفقة بعد الإقفال بوسوم وجدولها بتحليل الأداء + 📱 PWA (manifest مولَّد + sw.js اختياري بـ cache famflow-) + 🤖 فحص ذاتي تلقائي على GitHub Actions (selftest.yml + ci_selftest.mjs) + فحص تحديث النسخة كل 30 د + الصفحة بتكمّل شغل (بلا رسم) إذا مكتبة الـ chart ما تحمّلت من الـ CDN'],['10.5','حزمة الموثوقية: ☁️ مزامنة Firebase لكل سجل (LWW بـ _m، المفاتيح السرّية محلّية) + 📡 forward test 24/7 بالـ worker بنفس محرّك الصفحة (بينسحب للـ worker وقت التنزيل) مع معايرة من الواقع + رسوم وslippage على الصفقات الورقية + حارس شبكة (تزامن محدود، backoff على 429/418، مزامنة الساعة) + حارس بيانات قديمة بالبوابة + 🐞 سجل أخطاء'],['10.4','🚪 بوابة الجودة (Score ≥ 70 · جودة ≥ 7 · مصادر ≥ 90% · أطر ≥ 3 · لا حدث خلال 4 س · R:R ≥ 2) على التوصية الحيّة والمسح والذهب مع تجاوز يدوي معلَّم بالسجل + Edge monitor بيوقف الدخول لما توقّع آخر N صفقة يصير سلبي + Trade Score /100 للتوصية الحيّة + تحليل أداء الصفقات اللي تجاوزت/مرقت'],['10.3','مراجعة شاملة: إصلاح ID مكرّر (شريط المخاطر)، نافذة أحداث وحدة (pre/post) بدل وقت سلبي، subnav ظاهر، موبايل 5 تبويبات + «المزيد» وheader منكمش، reconnect/backoff + watchdog للـ sockets، fallback بالـ REST لتتبّع الصفقات، تأكيد صحّة كل خطة قبل عرضها/فتحها، dialogs جوّا البرنامج، نسخة احتياطية JSON، حفظ التسجيل التلقائي والتبويب، عناوين ملوّنة موحّدة، bidi، بوابة worker (/news /fng /gold /cg + DXY)، احتمال معايَر من الـ backtest، حدّ حيتان لكل عملة، 📡 ثقة المصادر بالتوصية، 🧪 فحص ذاتي'],['10.2','نطاق لأفضل صفقة (كل الـ watchlist / العملة المفتوحة بس / الذهب) + شرح ليش طلعت عملة غير المفتوحة + كرت توصية الذهب XAU/USD بتبويب الذهب (المحرّك كامل على PAXG، الأرقام محوّلة للأونصة + lot) + نبرة أخبار الذهب/macro بدل أخبار الكريبتو لـ PAXG'],['10.1','المسح بيستعمل كل المصادر لكل عملة (Order book، Taker/LS، Spot vs Fut، تصفيات كل السوق 1h، Coinbase premium، Funding عبر البورصات) + عامل الحيتان (آخر ساعة، وزن 6) live وبالمسح + شفافية: المصادر الناقصة لكل مرشّح مع خصم الثقة ×0.93 والـ Score −3'],['10.0','عاملين جدد live: التدوير (rot) وتدفّقات البورصات on-chain (chain) بوزن 6 لكل واحد + زر أفضل صفقة بمسح كل الـ watchlist × الأطر × السيناريوهات'],['9.0','واجهة جديدة: لوحة رئيسية ببطاقات KPI بتفتح كروتها، تنقّل من كرت لكرت، sidebar/شريط سفلي، ألوان لكل قسم — بدون أي تغيير بالمحرّك'],['8.0','Risk manager (حدود يومية/أسبوعية، circuit breaker، أقصى صفقات) + تحليل الأداء + سجل تغييرات الأوزان'],['7.0','سيناريوهات شرطية + صفقات شرطية + Setup finder + ترتيب الفرص + trailing/خروج بالوقت + التقرير الصباحي'],['6.0','عاملين جدد live: Coinbase premium وFunding عبر البورصات (وزن 6 لكل واحد) + مستويات Max pain وتجمّعات التصفية المحسوبة'],['5.0','محرّك نقي مشترك live/backtest + Spot vs Futures على تدفّق 24h بدل الـ session + الثقة بتنزل 7% لكل مصدر ناقص'],['4.0','13 عامل: الترند/الهيكل 15، التدفّق 12، نبرة الأخبار 5، F&G 4؛ Delta من 25 لـ 22']];
+const CHANGELOG=[['12.1','🔒 تدقيق محرّك القرار: الشمعة بتتسكّر على وقت Binance مش على ساعة الجهاز · حجم الصفقة بينحسب على السعر هلق، فالخسارة عند الـ stop ما بتتخطّى المبلغ المكتوب · حدّ الـ cash: لحدّ 0.75% مخاطرة للصفقة · مهلة لكل طلب فالمحرّك ما بيعلّق · السجل ما بيضيع إذا المزامنة كتبت فوقه · قرار مبارح ما بينعرض كأنه قرار اليوم · «شو صار بآخر 7 أيام» إذا فاتك يوم'],['12.0','✅ محرّك القرار المثبت: الترند اليومي على 12 عملة والذهب، شراء بس — نفس كود الاختبار المسجّل مسبقاً (قواعد v2.0، حقّق الشروط السبعة؛ البيع ما حقّقها فما إلو إشارة) · القرار مرة باليوم بعد إغلاق الشمعة اليومية: TRADE / HOLD / EXIT / STOP / WAIT / NO TRADE · حجم الصفقة حسب مخاطرة ثابتة · سجل إشارات بينكتب مرة وحدة للتجربة الورقية (30 إشارة) · توصيات المؤشرات القديمة صار اسمها «سياق — غير مثبت»'],['11.4','الدليل بدل الرأي: 🎓 مستوى المحرّك /10 (خارج العيّنة) مع «تقييم شامل» لكل الـ watchlist × الأطر · حكم التاريخ على كل صفقة live (الاتجاه/نوع الدخول/وضع السوق/الجلسة الخسرانين بالاختبار = انتظار أو خصم بالـ Score) · الدخول Market بدّو شمعة تأكيد مقفولة مع delta موافق · الاختبار الخلفي بيطلّع نتيجة خارج العيّنة مع/بلا القواعد · السجل التاريخي صار بند بالـ checklist'],['11.3','درس صفقة الذهب (SHORT تحت قمم متساوية وطار السعر): 5 قواعد صلبة بالمحرّك — (1) ممنوع دخول ضدّ السيولة: لا بيع تحت قمم متساوية ولا شراء فوق قيعان متساوية (بيتحوّل لسيناريو 🎣) · (2) الزخم التراكمي (fThrust: 3 شموع ≥ 2.5×ATR أو 5 ≥ 3.5×ATR) عكس الاتجاه = انتظار · (3) كسر الهيكل الفوري: إغلاق فوق آخر قمة بيقلب الهيكل بلا انتظار 4 شموع · (4) عامل momentum جديد (وزن 10) بيعادل العوامل البطيئة · (5) veto الإطار الأكبر: 1h+4h عكس الصفقة = انتظار. كلها بالخطة المباشرة وأفضل صفقة وSetup finder والاختبار الخلفي والـ checklist'],['11.2','التصفيات 100% بلا worker: لمّا stream Binance محجوب من الشبكة، المتصفّح بيفتح stream Bybit (ثم OKX) مباشرة — تصفيات العملة المفتوحة + سياق 1h لكل الـ watchlist، مع تسمية المصدر بوضوح · تنبيه البديل مرّة وحدة بالجلسة · إعادة اتصال Binance بهدوء (كل دقيقة) لمّا تكون محجوبة'],['11.1','الداشبورد الاحترافي بالرئيسية: KPI حيّة + شارت مصغّر بالمستويات والخطة + التوصية والسيناريوهات مع checklist + السيولة والرافعة + المستويات والسيولة الراكدة + السياق (الأطر/الماكرو/on-chain/Options/الذهب) + المحاسبة والانضباط + التشغيل والتحديثات · مراجعة شاملة: شيل كود ميت، كل المراجع صارت index.html (CI/sw/worker)، جداول الموبايل بلا overflow، أزرار (i) ناقصة'],['11.0','الانضباط: 8 أنواع سيناريوهات (+ الكسر الكاذب للسيولة، الكسر + إعادة الاختبار) بشرط مشترك fCondHit للصفحة والـ worker · 🌳 اختبار أنواع السيناريوهات على التاريخ (بيدخل بالـ Trade Score وبيظهر تحت كل سيناريو) · 📋 checklist الأسس السبعة قبل كل دخول · مناطق 1h/4h على الشارت · فلتر سيولة (حجم 24h + spread) بالمسح والبوابة · 📆 المراجعة الأسبوعية'],['10.9','🛢️ النفط (WTI/Brent) وسندات أميركا (2Y/10Y/2s10s/TLT) بكرت Macro live + «مزاج الماكرو» (risk-on / risk-off / تضخّمي / هادي) للكريبتو وللذهب مع الأسباب والارتباطات + عامل macro (وزن 4) على 4h/1d والذهب بس · المصدر worker (stooq) أو مفتاح Alpha Vantage مجاني'],['10.8','🎨 الرسم الاحترافي على الشارت (مناطق دعم/مقاومة بقوّتها وصمودها، القاع الجديد والحد الأعلى HH/HL، الرينج/القناة، الخطة، السيولة، لوحة) من مستويات المحرّك نفسها · بدائل REST لمّا stream الفيوتشر محجوب (CVD/حيتان الفيوتشر) ودفتر الأوامر · التصفيات بحالة صادقة بدل $0 · on-chain بدون worker ولا key (RPC عام + TronGrid) · أوبشن SOL/XRP (USDC) وBTC كمزاج لباقي العملات · صحّة البيانات بتسمّي الواقع · الحدث بتوقيتك · التسجيل التلقائي شغّال افتراضياً + دقة backtest لكل عملة/إطار'],['10.7','🎯 «حدّد صفقة»: تحديث كل المصادر بـ checklist حيّ (مهلة 12 ث لكل خطوة) ثم مسح كامل وأفضل صفقة لأفضل عملة مع عمر البيانات + موبايل: header بسطرين (شريط chips بينزلق) وملخّص بسطرين بيتفتح بكبسة، والجداول ما بتنعصر (قراءة تدفّق السيولة بسطر كامل) + بوابة الجودة: الاحتمال المعايَر ≥ 55% (دون هيك «انتظار» + خطة احتياطية)، الرسوم + slippage ≤ 15% من 1R، دقة الاختبار الخلفي على العملة/الإطار ≥ 50% + معايرة لكل عملة+إطار لحالها (والمسح بيستعمل معايرة كل عملة) + «جودة البنية» بدل «الجودة» لأنها مش احتمال ربح'],['10.6','حزمة المخاطر والبنية: 🎲 تقرير Monte-Carlo (أسوأ تراجع 50/95/99%، سلاسل الخسائر، احتمال الإفلاس بـ 1%/2%، Kelly ونصّه) + 🧩 «أقصى صفقات بنفس الاتجاه» صار تعرّضاً فعلياً بالارتباط (30 يوم، الذهب = 0) + 📝 مراجعة الصفقة بعد الإقفال بوسوم وجدولها بتحليل الأداء + 📱 PWA (manifest مولَّد + sw.js اختياري بـ cache famflow-) + 🤖 فحص ذاتي تلقائي على GitHub Actions (selftest.yml + ci_selftest.mjs) + فحص تحديث النسخة كل 30 د + الصفحة بتكمّل شغل (بلا رسم) إذا مكتبة الـ chart ما تحمّلت من الـ CDN'],['10.5','حزمة الموثوقية: ☁️ مزامنة Firebase لكل سجل (LWW بـ _m، المفاتيح السرّية محلّية) + 📡 forward test 24/7 بالـ worker بنفس محرّك الصفحة (بينسحب للـ worker وقت التنزيل) مع معايرة من الواقع + رسوم وslippage على الصفقات الورقية + حارس شبكة (تزامن محدود، backoff على 429/418، مزامنة الساعة) + حارس بيانات قديمة بالبوابة + 🐞 سجل أخطاء'],['10.4','🚪 بوابة الجودة (Score ≥ 70 · جودة ≥ 7 · مصادر ≥ 90% · أطر ≥ 3 · لا حدث خلال 4 س · R:R ≥ 2) على التوصية الحيّة والمسح والذهب مع تجاوز يدوي معلَّم بالسجل + Edge monitor بيوقف الدخول لما توقّع آخر N صفقة يصير سلبي + Trade Score /100 للتوصية الحيّة + تحليل أداء الصفقات اللي تجاوزت/مرقت'],['10.3','مراجعة شاملة: إصلاح ID مكرّر (شريط المخاطر)، نافذة أحداث وحدة (pre/post) بدل وقت سلبي، subnav ظاهر، موبايل 5 تبويبات + «المزيد» وheader منكمش، reconnect/backoff + watchdog للـ sockets، fallback بالـ REST لتتبّع الصفقات، تأكيد صحّة كل خطة قبل عرضها/فتحها، dialogs جوّا البرنامج، نسخة احتياطية JSON، حفظ التسجيل التلقائي والتبويب، عناوين ملوّنة موحّدة، bidi، بوابة worker (/news /fng /gold /cg + DXY)، احتمال معايَر من الـ backtest، حدّ حيتان لكل عملة، 📡 ثقة المصادر بالتوصية، 🧪 فحص ذاتي'],['10.2','نطاق لأفضل صفقة (كل الـ watchlist / العملة المفتوحة بس / الذهب) + شرح ليش طلعت عملة غير المفتوحة + كرت توصية الذهب XAU/USD بتبويب الذهب (المحرّك كامل على PAXG، الأرقام محوّلة للأونصة + lot) + نبرة أخبار الذهب/macro بدل أخبار الكريبتو لـ PAXG'],['10.1','المسح بيستعمل كل المصادر لكل عملة (Order book، Taker/LS، Spot vs Fut، تصفيات كل السوق 1h، Coinbase premium، Funding عبر البورصات) + عامل الحيتان (آخر ساعة، وزن 6) live وبالمسح + شفافية: المصادر الناقصة لكل مرشّح مع خصم الثقة ×0.93 والـ Score −3'],['10.0','عاملين جدد live: التدوير (rot) وتدفّقات البورصات on-chain (chain) بوزن 6 لكل واحد + زر أفضل صفقة بمسح كل الـ watchlist × الأطر × السيناريوهات'],['9.0','واجهة جديدة: لوحة رئيسية ببطاقات KPI بتفتح كروتها، تنقّل من كرت لكرت، sidebar/شريط سفلي، ألوان لكل قسم — بدون أي تغيير بالمحرّك'],['8.0','Risk manager (حدود يومية/أسبوعية، circuit breaker، أقصى صفقات) + تحليل الأداء + سجل تغييرات الأوزان'],['7.0','سيناريوهات شرطية + صفقات شرطية + Setup finder + ترتيب الفرص + trailing/خروج بالوقت + التقرير الصباحي'],['6.0','عاملين جدد live: Coinbase premium وFunding عبر البورصات (وزن 6 لكل واحد) + مستويات Max pain وتجمّعات التصفية المحسوبة'],['5.0','محرّك نقي مشترك live/backtest + Spot vs Futures على تدفّق 24h بدل الـ session + الثقة بتنزل 7% لكل مصدر ناقص'],['4.0','13 عامل: الترند/الهيكل 15، التدفّق 12، نبرة الأخبار 5، F&G 4؛ Delta من 25 لـ 22']];
 function dayKey(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function weekKey(t){const d=new Date(t);const day=(d.getDay()+6)%7;const m=new Date(d);m.setDate(d.getDate()-day);return m.getFullYear()+'-'+(m.getMonth()+1)+'-'+m.getDate();}
 function riskState(){
@@ -4655,7 +4790,7 @@ function renderAccChip(){
 /* ================== CLOUD SYNC — Firebase Firestore (v10.5) ==================
    users/{uid}/trades/{id} · users/{uid}/journal/{t} · users/{uid}/kv/{key} — كل سجل لحاله مع _m (آخر تعديل) ودمج "الأحدث يربح" لكل سجل (مش كل الكائن).
    المفاتيح السرّية (worker key، Telegram، API keys) ما بتتزامن — بتبقى بالجهاز. */
-const CLOUD_KEYS=['fam_weights','fam_risk','fam_qgate','fam_watch','fam_events','fam_alerts','fam_calib','fam_calib_by','fam_calib_fwd','fam_calon','fam_calsrc','fam_wallets','fam_whaleMin','fam_whaleAuto','fam_rAcc','fam_rPct','fam_sound','fam_cal','fam_trail','fam_timex','fam_hold','fam_rep','fam_rep_hour','fam_autolog','fam_rotn','fam_al_flip','fam_al_fund','fam_al_news','fam_wlog','fam_domhist','fam_bt_last','fam_whaleAll'];
+const CLOUD_KEYS=['fam_ve_ledger','fam_weights','fam_risk','fam_qgate','fam_watch','fam_events','fam_alerts','fam_calib','fam_calib_by','fam_calib_fwd','fam_calon','fam_calsrc','fam_wallets','fam_whaleMin','fam_whaleAuto','fam_rAcc','fam_rPct','fam_sound','fam_cal','fam_trail','fam_timex','fam_hold','fam_rep','fam_rep_hour','fam_autolog','fam_rotn','fam_al_flip','fam_al_fund','fam_al_news','fam_wlog','fam_domhist','fam_bt_last','fam_whaleAll'];
 const cloud={ready:false,user:null,uid:null,db:null,unsub:[],lastSync:0,dirtyT:new Set(),dirtyJ:new Set(),dirtyK:new Set(),timer:null,flushT:null,tPrev:{},jPrev:{},kvLast:{},kvm:{},pushed:0,pulled:0,err:'',busy:false,busyFlush:false};
 try{cloud.kvm=JSON.parse(localStorage.getItem('fam_kvm')||'{}');}catch(e){}
 function cloudLinked(){return !!(FIREBASE_CONFIG&&typeof FIREBASE_CONFIG==='object'&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId);}
@@ -4772,6 +4907,7 @@ function runSelfTest(){const T=[];const t=(name,fn)=>{try{const r=fn();T.push({n
   t('بوابة v10.7: احتمال < 55 · رسوم > 15% من 1R · دقة اختبار < 50 — 3 أسباب، والصفقة السليمة بتمرق',()=>{const keepQ={...QG},keepB=CALIB_BY;try{QG.on=true;QG.minProb=55;QG.maxFeeR=15;QG.minBtAcc=50;CALIB_BY={'BTCUSDT|15m':{pair:'BTCUSDT',tf:'15m',acc:47,n:3000,t:Date.now(),map:[]}};const base_={score:90,q:9,srcOk:10,srcTot:10,tfAgree:3,tfTotal:3,r2:3};const bad=qgCheck({...base_,prob:50,stopPct:0.17,pair:'BTCUSDT',tf:'15m'}),good=qgCheck({...base_,prob:62,stopPct:1.2,pair:'XRPUSDT',tf:'1h'});const has=(r,w)=>r.reasons.some(x=>x.includes(w));return{ok:!bad.ok&&has(bad,'الاحتمال')&&has(bad,'الرسوم')&&has(bad,'دقة الاختبار')&&good.ok,info:bad.reasons.length+' أسباب · '+bad.reasons.map(x=>x.split(' ')[0]).join('/')};}finally{Object.assign(QG,keepQ);CALIB_BY=keepB;}});
   t('معايرة لكل عملة: ETH 15m محفوظة → BTC بلا معايرة، ETH 1h بياخد ETH 15m، ETH 15m مطابقة',()=>{const keepB=CALIB_BY,keepS=CALIB_SRC,keepF=CALIB_FWD,keepOn=CALIB_ON;try{CALIB_ON=true;CALIB_SRC='auto';CALIB_FWD=null;const rec={pair:'ETHUSDT',tf:'15m',acc:47,n:3000,t:Date.now(),map:[{a:55,b:60,n:50,act:50}]};CALIB_BY={'ETHUSDT|15m':rec};const a=activeCal('BTCUSDT','15m'),b=activeCal('ETHUSDT','1h'),c=activeCal('ETHUSDT','15m');return{ok:a===null&&b===rec&&c===rec&&btAccFor('ETHUSDT','15m').acc===47&&btAccFor('BTCUSDT','15m')===null,info:'BTC '+(a?'معايَر':'خام')+' · ETH 1h '+(b?'من 15m':'—')};}finally{CALIB_BY=keepB;CALIB_SRC=keepS;CALIB_FWD=keepF;CALIB_ON=keepOn;}});
   t('حدّد صفقة: 11 خطوة بدوال + خطة احتياطية بتنكتب',()=>{const bk=backupBlock({backup:{dir:'long',setup:'مع الترند',entry:100,mode:'market',sl:99,tps:[{p:102,r:2},{p:103,r:3}]}});return{ok:PICK_STEPS.length>=10&&PICK_STEPS.every(x=>typeof x.f==='function'&&x.n)&&/خطة احتياطية/.test(bk)&&/applyBackup/.test(bk)&&typeof pickTrade==='function'&&typeof withTimeout==='function',info:PICK_STEPS.length+' خطوات'};});
+  try{if(typeof veSelfTest==='function')veSelfTest(t);else T.push({name:'v12 محرّك القرار المثبت',ok:false,info:'الوحدة ما تحمّلت'});}catch(e){T.push({name:'v12 محرّك القرار المثبت',ok:false,info:String(e.message||e)});}
   return T;}
 $('selfTestBtn').onclick=()=>{const T=runSelfTest();const ok=T.filter(x=>x.ok).length;$('selfTestOut').innerHTML=T.map(x=>`<div class="ck"><b class="${x.ok?'pos':'neg'}">${x.ok?'✅':'❌'}</b><span>${x.name}${x.info?' <span class="muted">— '+x.info+'</span>':''}</span></div>`).join('')+`<div class="note"><b class="${ok===T.length?'pos':'neg'}">${ok}/${T.length} نجح</b> — v${ENGINE_VERSION} · ${new Date().toLocaleTimeString('en-GB')}</div>`;health.selftest={ok:ok===T.length,t:Date.now(),note:ok+'/'+T.length,err:ok===T.length?'':T.filter(x=>!x.ok).map(x=>x.name).join('، ')};renderHealth();toast(ok===T.length?'🧪 الفحص الذاتي: كل الاختبارات نجحت':'🧪 الفحص الذاتي: '+(T.length-ok)+' اختبار فشل');};
 try{if(new URLSearchParams(location.search).get('selftest'))setTimeout(()=>$('selfTestBtn').click(),1500);}catch(e){}
@@ -4822,6 +4958,369 @@ let topCompact=false;window.addEventListener('scroll',()=>{const c=window.scroll
 try{new ResizeObserver(syncTopH).observe($('top'));}catch(e){window.addEventListener('resize',syncTopH);}
 renderPairSel();reload();syncTopH();try{cloudInit();}catch(e){}
 try{const st0=localStorage.getItem('fam_tab');if(st0&&st0!=='home'&&$('page-'+st0))showTab(st0);}catch(e){}
+</script>
+<script id="trCoreSrc">/* FAM Flow — Daily Trend engine core · rules v2.0 (frozen 2026-11-27, before any daily data was seen)
+   One question: after a daily candle closes with the trend up, is it worth being long until the trend ends? (short = mirror)
+   Pure functions, no I/O: the same file runs in Node (research) and later inside the page (live decision), one closed daily candle at a time.
+   Everything is decided on CLOSED daily candles; every order is executed at the NEXT daily open. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.TR=factory();})(typeof self!=='undefined'?self:this,function(){
+'use strict';
+const RULES_VERSION='2.0',DAY=86400;
+/* costs — a long is a spot purchase (0.10% fee per side, no funding); a short is a perpetual contract (0.05% fee per side + its real funding); slippage 0.02% per side */
+const DEF={emaF:20,emaS:50,atrN:14,stopAtr:3,warm:150,feeL:0.001,feeS:0.0005,slip:0.0002,fundL:false,fundS:true,sides:'both',exitMode:'leave',shortFrom:null};
+
+/* ---------- indicators (incremental, same definitions as rules v1.0) ---------- */
+function emaNew(n){return{n,k:2/(n+1),v:null,sum:0,cnt:0};}
+function emaPush(e,x){if(e.cnt<e.n){e.sum+=x;e.cnt++;if(e.cnt===e.n)e.v=e.sum/e.n;}else e.v+=(x-e.v)*e.k;return e.v;}
+/* rule 1 — trend of the day: up = close above EMA50 and EMA20 above EMA50; down = mirror; else none */
+function trendOf(c,ef,es){if(ef==null||es==null)return 0;return c>es&&ef>es?1:c<es&&ef<es?-1:0;}
+
+/* ---------- position ---------- */
+function fund(p,r,price){const c=p.dir*r*price;p.pnl-=c;p.fund+=c;}          /* a long pays positive funding, a short receives it */
+function closePos(S,px,tX,reason){const p=S.pos,m=p.dir,X=px*(1-m*S.P.slip);
+  p.pnl+=(X-p.E)*m-p.fee*X;p.X=X;p.tX=tX;p.reason=reason;p.R=p.pnl/p.risk;p.fundR=p.fund/p.risk;S.trades.push(p);S.pos=null;if(reason==='sl')S.log.stop++;}
+
+/* ---------- engine state ---------- */
+function trNew(P){P=Object.assign({},DEF,P||{});
+  return{P,ef:emaNew(P.emaF),es:emaNew(P.emaS),tr:[],atr:null,sigAtr:null,prevC:null,i:-1,trend:0,pos:null,want:0,exit:false,fi:0,trades:[],days:[],
+    log:{flipUp:0,flipDn:0,noPerp:0,side:0,open:0,stop:0}};}
+
+/* one closed daily candle b={t (open time, sec UTC),o,h,l,c}; F = optional funding history [{t,r}] sorted by time (the symbol's perpetual contract) */
+function trStep(S,b,F){
+  const P=S.P;S.i++;
+  /* funding that fell due up to this open is paid by a position that was already open at the funding time
+     (valued at this open: daily candles do not carry the 08:00 and 16:00 prices) */
+  if(F){while(S.fi<F.length&&F[S.fi].t<=b.t){const f=F[S.fi++];if(S.pos&&S.pos.fundOn&&f.t>S.pos.tE)fund(S.pos,f.r,b.o);}}
+  /* rule 4 — the trend ended at yesterday's close → out at this open */
+  if(S.pos&&S.exit)closePos(S,b.o,b.t,'flip');
+  S.exit=false;
+  /* rule 2 — the trend started at yesterday's close → in at this open; rule 3 — stop = 3 × ATR14 away, that distance is 1R */
+  if(!S.pos&&S.want){const m=S.want;
+    if(!(P.sides==='both'||(P.sides==='long'&&m>0)||(P.sides==='short'&&m<0)))S.log.side++;
+    else if(m<0&&!(P.shortFrom!=null&&b.t>=P.shortFrom))S.log.noPerp++;            /* rule 6 — no short before the perpetual contract existed */
+    else{const E=b.o*(1+m*P.slip),risk=P.stopAtr*S.sigAtr,fee=m>0?P.feeL:P.feeS;
+      S.pos={dir:m,E,sl:E-m*risk,risk,tE:b.t,fee,fundOn:m>0?P.fundL:P.fundS,pnl:-fee*E,fund:0,bars:0,mfe:0,mae:0,atr:S.sigAtr,iE:S.i};S.log.open++;}}
+  S.want=0;
+  /* the stop is checked on every day the position is open, the entry day included; a gap through the stop exits at the open */
+  if(S.pos){const p=S.pos,m=p.dir,L=m>0;p.bars++;
+    const adv=(p.E-(L?b.l:b.h))*m/p.risk;if(adv>p.mae)p.mae=adv;
+    if(L?b.l<=p.sl:b.h>=p.sl){
+      /* the hour of the stop inside the day is unknown: that day's funding is charged when it is a cost and ignored when it is income */
+      if(F&&p.fundOn)for(let j=S.fi;j<F.length&&F[j].t<b.t+DAY;j++)if(F[j].t>p.tE&&m*F[j].r>0)fund(p,F[j].r,b.o);
+      closePos(S,L?Math.min(p.sl,b.o):Math.max(p.sl,b.o),b.t+DAY,'sl');}
+    else{const fav=((L?b.h:b.l)-p.E)*m/p.risk;if(fav>p.mfe)p.mfe=fav;}}
+  /* the day closes: indicators, trend, and the decisions for tomorrow's open */
+  const tr=S.prevC==null?b.h-b.l:Math.max(b.h-b.l,Math.abs(b.h-S.prevC),Math.abs(b.l-S.prevC));
+  S.tr.push(tr);if(S.tr.length>P.atrN)S.tr.shift();S.atr=S.tr.length===P.atrN?S.tr.reduce((a,x)=>a+x,0)/P.atrN:null;
+  emaPush(S.ef,b.c);emaPush(S.es,b.c);S.prevC=b.c;
+  const t=trendOf(b.c,S.ef.v,S.es.v),was=S.trend;S.trend=t;
+  S.days.push({t:b.t+DAY,s:t,c:b.c,i:S.i});
+  if(S.pos){const m=S.pos.dir;if(P.exitMode==='opposite'?t===-m:t!==m)S.exit=true;}
+  /* a new trade needs a NEW trend: the day the trend becomes up (or down) after not being so — never a re-entry inside the same trend */
+  if(S.i>=P.warm&&S.atr!=null){if(t===1&&was!==1){S.want=1;S.sigAtr=S.atr;S.log.flipUp++;}else if(t===-1&&was!==-1){S.want=-1;S.sigAtr=S.atr;S.log.flipDn++;}}
+}
+/* rule 5 — a position still open when the data ends is closed at the last close */
+function trFinish(S,last){if(S.pos&&last)closePos(S,last.c,last.t+DAY,'end');return S;}
+function trRun(bars,P,F){const S=trNew(P);for(let i=0;i<bars.length;i++)trStep(S,bars[i],F);return trFinish(S,bars[bars.length-1]);}
+
+return{RULES_VERSION,DEF,DAY,emaNew,emaPush,trendOf,trNew,trStep,trFinish,trRun};
+});
+</script>
+<script>
+/* ================== v12.0: محرّك القرار المثبت — الترند اليومي (شراء بس) ==================
+   القاعدة والكود جايين من الاختبار المسجّل مسبقاً (قواعد v2.0، مثبّتة ببصمة sha256 قبل وصول البيانات):
+   الشراء حقّق الشروط السبعة، والبيع ما حقّقها فما إلو إشارة. المحرّك هو نفس ملف الاختبار (tr_core.js) حرفياً،
+   بيشتغل على شموع يومية مسكّرة، والتنفيذ المرجعي على افتتاح اليوم التالي. هالوحدة بس بتجيب الشموع، بتعرض القرار، وبتكتب السجل. */
+const VE={RULES:'2.0',HASH:'342d41d9d2e5dd016358c53252c9dd1aad9e8e34e7ba82d3847d1a24ff7f2cb5',
+  UNI:['BTCUSDT','ETHUSDT','BNBUSDT','XRPUSDT','ADAUSDT','DOGEUSDT','SOLUSDT','TRXUSDT','LTCUSDT','LINKUSDT','DOTUSDT','AVAXUSDT','PAXGUSDT'],
+  BARS:1000,MIN_BARS:400,DAY:86400,TARGET:30,
+  /* قياس إضافي على صفقات الاختبار (مش من الحكم): أكتر cash انحجز بالصفقات المفتوحة سوا = 128.7% من الحساب لكل 1% مخاطرة للصفقة (آب 2026، 10 صفقات)، يعني فوق 0.78% الـ cash ما بيكفّي لكل الإشارات */
+  CASH1:128.7,RISK_CASH:0.75,
+  data:{},loading:false,prog:0,at:0,okN:0,err:'',codeOk:null,liveT:0,lastFull:0,lastTry:0,srvOff:null,timeOk:false,mem:null,day:0,host:0};
+/* الوقت المعتمد = ساعة Binance (بتتجدّد مع كل تحميل). ساعة الجهاز بس احتياط للعرض. */
+const veNow=()=>Date.now()+(VE.srvOff!=null?VE.srvOff:(typeof TIME_OFFSET==='number'?TIME_OFFSET:0));
+const veEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* كل طلب إلو مهلة حقيقية: fetch لحاله ما بيوقف إذا الشبكة علّقت، وكان المحرّك بيضل «عم جيب…» وما بيرجع يحدّث ولا مرة.
+   هون الطلب بينلغى بعد المهلة وبينتقل عالعنوان التاني. حارس الحظر تبع البرنامج (429/418) هو نفسه. طلب واحد بكل لحظة، فما في ضغط زيادة على Binance. */
+async function veGet(path,ms){ms=ms||12000;
+  if(typeof SPOT_REST==='undefined'||typeof netOK!=='function'||typeof netBan!=='function'||typeof AbortController!=='function')   /* احتياط: الطريق القديم مع مهلة */
+    return new Promise((res,rej)=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;rej(new Error('Binance ما ردّت بالوقت'));}},ms*2);
+      spotGet(path).then(v=>{if(!done){done=true;clearTimeout(tm);res(v);}},e=>{if(!done){done=true;clearTimeout(tm);rej(e);}});});
+  netOK('spot');let last='Binance spot غير متاح';const n=SPOT_REST.length;
+  /* العنوان اللي ردّ آخر مرة بينسأل أول: إذا واحد معلّق ما مننطر مهلته مع كل عملة */
+  for(let i=0;i<n;i++){const hi=(i+(VE.host||0))%n,b=SPOT_REST[hi],ac=new AbortController(),tm=setTimeout(()=>{try{ac.abort();}catch(e){}},ms);
+    try{const r=await fetch(b+path,{signal:ac.signal});
+      if(r.ok){const j=await r.json();VE.host=hi;return j;}
+      if(r.status===429||r.status===418){try{netBan('spot',r);}catch(x){}throw new Error('rate-limited');}
+      last='Binance ردّت '+r.status;
+    }catch(e){if(e&&/rate-limited/.test(String(e.message)))throw e;if(e&&e.name==='AbortError')last='Binance ما ردّت بالوقت';}
+    finally{clearTimeout(tm);}}
+  throw new Error(last);}
+async function veSyncTime(){try{const j=await veGet('/api/v3/time',6000);if(j&&+j.serverTime>0){VE.srvOff=+j.serverTime-Date.now();return true;}}catch(e){}return false;}
+const veName=s=>s==='PAXGUSDT'?'الذهب PAXG':s.replace('USDT','');
+const veBase=s=>s.replace('USDT','');
+const veN=x=>'<span class="ve-n">'+x+'</span>';
+const veR=x=>x==null||!isFinite(x)?'—':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2)+'R';
+const veRc=x=>`<b class="${x>0.005?'pos':x<-0.005?'neg':''}">${veN(veR(x))}</b>`;
+const veD=t=>{const d=new Date(t*1000);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
+const veQty=q=>q>=100?fmt(q,0):q>=1?fmt(q,2):q>0?q.toFixed(Math.min(8,2-Math.floor(Math.log10(q)))):'0';
+function veCfg(){let c={};try{c=JSON.parse(localStorage.getItem('fam_ve_cfg')||'{}')||{};}catch(e){}return c&&typeof c==='object'?c:{};}
+function veCfgSave(c){try{localStorage.setItem('fam_ve_cfg',JSON.stringify(c));}catch(e){}}
+/* تاريخ التفعيل بينكتب مرة وحدة، بعد أول محاولة لمعرفة وقت Binance — مش على ساعة الجهاز قبل ما نعرف فرقها. قبل ما ينكتب، ولا إشارة بتفوت عالسجل. */
+function veActSet(){const c=veCfg();if(!(c.act>0)){c.act=veNow();veCfgSave(c);}}
+const veActDay=()=>{const a=+veCfg().act;return a>0?Math.floor(a/86400e3)*VE.DAY:Infinity;};
+
+/* ---------- القرار: نفس محرّك الاختبار، شمعة مسكّرة ورا شمعة ---------- */
+/* sure = وصل وقت Binance: الشمعة مسكّرة إذا وقت إغلاقها مرق. إذا ما وصل: آخر شمعة بالردّ بتنحسب جارية دايماً (Binance بترجّع الشمعة الجارية آخر وحدة)،
+   فما منسكّر ولا شمعة على ساعة الجهاز — ساعة غلط كانت بتطلّع إشارة قبل وقتها. */
+function veParse(raw,nowMs,sure){const closed=[];let live=null;if(!Array.isArray(raw))throw new Error('ردّ غير متوقّع');
+  const a=[];for(const k of raw){const b={t:Math.round(+k[0]/1000),o:+k[1],h:+k[2],l:+k[3],c:+k[4]};if(b.o>0&&b.l>0&&b.h>=b.l&&b.c>0)a.push([b,+k[6]]);}
+  a.forEach((x,i)=>{if(sure?x[1]<nowMs:i<a.length-1)closed.push(x[0]);else live=x[0];});
+  return{closed,live};}
+/* closed = الشموع اليومية المسكّرة · live = شمعة اليوم الجارية (أو null).
+   الحالة S هي حالة المحرّك بعد آخر إغلاق. S2 = نسخة منها أخدت شمعة اليوم الجارية: هيك أوامر الافتتاح (دخول/خروج) ولمسة الـ stop
+   بينحسبوا بنفس كود الاختبار، وبس اللي بيتعلّق بإغلاق اليوم (اللي بعده ما صار) ما مناخده منها. */
+function veEval(sym,closed,live){
+  const S=TR.trNew({sides:'long'});for(const b of closed)TR.trStep(S,b,null);
+  let S2=null;if(live){S2=JSON.parse(JSON.stringify(S));TR.trStep(S2,live,null);}
+  const last=closed[closed.length-1],P=S2||S;
+  const d={sym,trend:S.trend,lastT:last.t+VE.DAY,price:live?live.c:last.c,hasLive:!!live,liveT:live?live.t:0,state:'NOTRADE',pos:null,done:null,pending:false,trades:P.trades,openPos:P.pos};
+  if(S2){const fresh=S2.trades.slice(S.trades.length),st=fresh.find(t=>t.reason==='sl'),fl=fresh.find(t=>t.reason==='flip');
+    if(st){d.state='STOP';d.done=st;}
+    else if(fl){d.state='EXIT';d.done=fl;}
+    else if(S2.pos){d.state=S2.pos.tE===live.t?'TRADE':'HOLD';d.pos=S2.pos;}
+    else d.state=S.trend===1?'WAIT':'NOTRADE';}
+  else if(S.pos){d.state=S.exit?'EXIT':'HOLD';d.pos=S.pos;d.pending=!!S.exit;}
+  else if(S.want===1){d.state='TRADE';d.pending=true;d.sigAtr=S.sigAtr;}
+  else d.state=S.trend===1?'WAIT':'NOTRADE';
+  if(d.pos){d.rNow=(d.price-d.pos.E)/d.pos.risk;d.days=Math.max(1,Math.round(((live?live.t:last.t)-d.pos.tE)/VE.DAY)+1);}
+  return d;}
+
+/* ---------- السجل: بينكتب مرة وحدة وما بيتعدّل (append-only) ---------- */
+/* السجل بنسختين: fam_ve_ledger (بتدخل بالمزامنة السحابية) و fam_ve_ledger_local (بتضل عالجهاز). القراءة دايماً اتحاد التنتين + اللي بالذاكرة،
+   فإذا المزامنة كتبت فوق النسخة الأولى نسخة أقدم أو أنقص، ولا إشارة مكتوبة بتضيع وبترجع بتنكتب. أول كتابة لكل إشارة هي اللي بتضل. */
+function veLedgerRead(k){try{const L=JSON.parse(localStorage.getItem(k)||'null');if(L&&Array.isArray(L.items))return L;}catch(e){}return null;}
+function veLedgerMerge(){const m=new Map();
+  for(const src of arguments){if(!src||!Array.isArray(src.items))continue;for(const it of src.items){if(!it||!it.id)continue;const cur=m.get(it.id);if(!cur){m.set(it.id,Object.assign({},it));continue;}
+      const first=(it.seenAt||Infinity)<(cur.seenAt||Infinity),base=first?Object.assign({},it):cur,oth=first?cur:it;
+      if(oth.R!=null&&(base.R==null||(oth.closedAt||Infinity)<(base.closedAt||Infinity))){base.tX=oth.tX;base.X=oth.X;base.R=oth.R;base.reason=oth.reason;base.closedAt=oth.closedAt;}
+      if(oth.drift&&!base.drift)base.drift=oth.drift;m.set(it.id,base);}}
+  return{v:1,items:[...m.values()].sort((a,b)=>a.tE-b.tE||(a.id<b.id?-1:1))};}
+function veLedger(){const L=veLedgerMerge(veLedgerRead('fam_ve_ledger'),veLedgerRead('fam_ve_ledger_local'),VE.mem);VE.mem=L;return L;}
+function veLedgerSave(L){VE.mem=L;const s=JSON.stringify(L);try{if(localStorage.getItem('fam_ve_ledger_local')!==s)localStorage.setItem('fam_ve_ledger_local',s);if(localStorage.getItem('fam_ve_ledger')!==s)localStorage.setItem('fam_ve_ledger',s);}catch(e){}}
+/* بتضيف إشارات جديدة وبتسكّر المفتوحة. ما بتغيّر ولا رقم انكتب: إذا إعادة الحساب اختلفت عن المكتوب بينحطّ تنبيه drift والأصل بيضل. */
+function veLedgerApply(L,sym,trades,pos,actDay,nowMs){let ch=false;
+  const up=(t,closed)=>{if(t.dir!==1||t.tE<actDay)return;const id=sym+'|'+t.tE;let it=L.items.find(x=>x.id===id);
+    if(!it){it={id,sym,tE:t.tE,E:t.E,sl:t.sl,risk:t.risk,seenAt:nowMs,mode:nowMs-t.tE*1000<=86400e3?'live':'late'};L.items.push(it);ch=true;}
+    else if(!it.drift&&Math.abs(it.E-t.E)>1e-6*t.E){it.drift='E';ch=true;}
+    if(closed){if(it.R==null){it.tX=t.tX;it.X=t.X;it.R=+(+t.R).toFixed(4);it.reason=t.reason;it.closedAt=nowMs;ch=true;}
+      else if(!it.drift&&Math.abs(it.R-t.R)>0.005){it.drift='R';ch=true;}}};
+  for(const t of trades)up(t,true);if(pos)up(pos,false);return ch;}
+function veLedgerSync(){const L=veLedger(),act=veActDay(),now=veNow();let ch=false;
+  /* السجل بياخد بس الصفقات اللي دخولها بعد أول 400 شمعة من النافذة: هونيك الـ EMA صار مطابق للتاريخ الكامل (الفرق أقل من واحد بالمليون)،
+     فصفقة قديمة محسوبة على بداية نافذة ناقصة ما بتنكتب بالسجل بعد سنين من الاستعمال. */
+  for(const sym of VE.UNI){const x=VE.data[sym];if(!x||x.err||!x.dec||!x.closed||!x.closed.length)continue;if(veLedgerApply(L,sym,x.dec.trades,x.dec.openPos,Math.max(act,x.closed[0].t+400*VE.DAY),now))ch=true;}
+  let diff=ch;if(!diff){try{const s=JSON.stringify(L);diff=L.items.length>0&&(localStorage.getItem('fam_ve_ledger')!==s||localStorage.getItem('fam_ve_ledger_local')!==s);}catch(e){}}
+  if(diff)veLedgerSave(L);return L;}
+
+/* ---------- جلب الشموع اليومية ---------- */
+async function veLoad(light){
+  if(VE.loading)return;VE.loading=true;VE.prog=0;VE.lastTry=Date.now();let ok=0,roll=false,sure=false,bad=0;
+  /* 3 طلبات فاشلة ورا بعض = الشبكة مقطوعة: منوقّف نسأل لباقي العملات بدل ما ننطر مهلة كل وحدة */
+  const get=async p=>{if(bad>=3)throw new Error('الشبكة مقطوعة');try{const r=await veGet(p);bad=0;return r;}catch(e){bad++;throw e;}};
+  try{veRender();sure=await veSyncTime();VE.timeOk=sure;veActSet();
+    for(const sym of VE.UNI){
+      try{const cur=VE.data[sym];
+        if(light&&cur&&cur.closed&&!cur.err){
+          const p=veParse(await get('/api/v3/klines?symbol='+sym+'&interval=1d&limit=2'),veNow(),sure),cl=cur.closed[cur.closed.length-1].t,pl=p.closed.length?p.closed[p.closed.length-1].t:0;
+          if(pl>cl){roll=true;break;}   /* يوم جديد سكّر → تحميل كامل */
+          if(pl!==cl||(p.live&&p.live.t!==cl+VE.DAY))throw new Error('ردّ ما بيركب على شموع اليوم');   /* الشمعة الجارية لازم تكون اليوم اللي بعد آخر إغلاق عنا، مش غيره */
+          if(!p.live&&sure&&veNow()>(cl+VE.DAY)*1000+300e3)throw new Error('شمعة اليوم ما وصلت من Binance');   /* ردّ قديم (cache أو صيانة): منخلّي آخر سعر عنا مع تنبيه */
+          cur.live=p.live;cur.dec=veEval(sym,cur.closed,p.live);cur.at=Date.now();cur.warn='';ok++;}
+        else{
+          const p=veParse(await get('/api/v3/klines?symbol='+sym+'&interval=1d&limit='+VE.BARS),veNow(),sure);
+          if(p.closed.length<VE.MIN_BARS)throw new Error('تاريخ قصير ('+p.closed.length+' يوم)');
+          let gaps=0;for(let i=1;i<p.closed.length;i++)if(p.closed[i].t-p.closed[i-1].t!==VE.DAY)gaps++;
+          if(p.live&&p.live.t!==p.closed[p.closed.length-1].t+VE.DAY)gaps++;
+          if(gaps)throw new Error('شموع ناقصة من المصدر ('+gaps+')');
+          const noLive=!p.live&&sure&&veNow()>(p.closed[p.closed.length-1].t+VE.DAY)*1000+300e3;
+          VE.data[sym]={closed:p.closed,live:p.live,dec:veEval(sym,p.closed,p.live),at:Date.now(),err:'',warn:noLive?'شمعة اليوم ما وصلت من Binance':''};ok++;}
+      }catch(e){const cur=VE.data[sym]||(VE.data[sym]={}),msg=String(e&&e.message||e);if(light&&cur.dec&&!cur.err)cur.warn=msg;else cur.err=msg;}
+      VE.prog++;try{veRenderStatus();}catch(e){}
+      await new Promise(r=>setTimeout(r,bad>=3?0:light?60:140));
+    }
+    if(!roll){VE.okN=ok;VE.at=Date.now();if(!light)VE.lastFull=Date.now();
+      VE.liveT=Math.max(0,...VE.UNI.map(s=>(VE.data[s]&&VE.data[s].live&&VE.data[s].live.t)||0));
+      VE.err=ok?'':'ما قدرت أوصل لشموع Binance اليومية';
+      try{veLedgerSync();}catch(e){}
+      try{health.engine=ok===VE.UNI.length?{ok:true,t:Date.now(),note:ok+'/'+VE.UNI.length+' عملة'}:{ok:false,t:Date.now(),err:'المحرّك المثبت: '+ok+'/'+VE.UNI.length+' عملة وصلت'};}catch(e){}}
+  }catch(e){VE.err=String(e&&e.message||e);}
+  finally{VE.loading=false;try{veRender();}catch(e){}}
+  if(roll)return veLoad(false);
+}
+async function veVerifyCode(){try{const src=$('trCoreSrc').textContent,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(src));
+    VE.codeOk=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')===VE.HASH;}catch(e){VE.codeOk=null;}
+  try{veRenderStatus();}catch(e){}}
+
+/* ---------- العرض ---------- */
+const VE_ORDER={TRADE:0,EXIT:1,STOP:2,HOLD:3,WAIT:4,NOTRADE:5,NODATA:6};
+/* القرار بينعرض بس لليوم اللي إلو: إذا سكّرت شمعة جديدة وبعد ما تحمّلت، القرار القديم ما بينعرض كأنه قرار اليوم. */
+function veDecs(){const today=Math.floor(veNow()/86400e3)*VE.DAY;return VE.UNI.map((sym,i)=>{const x=VE.data[sym];
+    if(x&&x.dec&&!x.err&&x.dec.lastT>=today)return Object.assign({i,warn:x.warn||''},x.dec);
+    return{i,sym,state:'NODATA',err:x&&x.dec&&!x.err?'قرار مبارح — ناطرين شموع اليوم':(x&&x.err)||'بانتظار البيانات'};});}
+/* الحجم بينحسب على السعر اللي فيك تشتري عليه هلق، مش على الافتتاح اللي فات: إذا السعر طلع بعد الافتتاح المسافة للـ stop بتكبر، فالكمية بتصغر لتضل الخسارة عند الـ stop هي المبلغ المكتوب
+   (بالقياس على صفقات الاختبار: حجم الافتتاح مع شراء آخر النهار كان بيخلّي الخسارة لحدّ 5 مرات المكتوب). وإذا السعر نزل تحت الافتتاح الكمية ما بتكبر عن كمية الافتتاح:
+   stop قريب كتير مع فجوة سعر = خسارة أكبر من المحسوب. فالمصاري المعرّضة للخطر دايماً قدّ المكتوب أو أقل، والقيمة دايماً قدّ قيمة الافتتاح أو أقل. */
+function veSize(d,acc,rp){const p=d&&d.pos;if(!(acc>0)||!(rp>0)||!p||!(p.risk>0))return null;const px=d.price>0?d.price:p.E,dist=px-p.sl,per=Math.max(dist,p.risk),risk$=acc*rp/100,q=risk$/per;
+  return{risk$,q,px,not:q*px,real:q*Math.max(0,dist),above:dist>p.risk*1.005};}
+function veSizeLine(d){const c=veCfg(),acc=+c.acc||0,rp=+c.riskPct||0.5,z=veSize(d,acc,rp);if(!z)return'';
+  const qty=`<b>${veN(veQty(z.q)+' '+veBase(d.sym))}</b> ≈ ${veN('$'+fmt(z.not,0))} (${veN(fmt(z.not/acc*100,1)+'%')} من الحساب)`,below=z.real<z.risk$*0.99;
+  return`<div class="l">${below?`الحجم على السعر هلق: ${qty} — السعر تحت الافتتاح، فالخسارة عند الـ stop <b>${veN('$'+fmt(z.real,2))}</b> بدل ${veN('$'+fmt(z.risk$,2))}`:`الحجم على السعر هلق، لمخاطرة <b>${veN('$'+fmt(z.risk$,2))}</b>: ${qty}`}${z.not>acc?' <b class="neg">— أكبر من الحساب: نزّل نسبة المخاطرة</b>':''}${d.warn?' <b class="neg">· السعر ما تحدّث، حدّث قبل ما تعتمد الحجم</b>':''}</div>`;}
+function veActHtml(d){const nm=veName(d.sym);
+  if(d.state==='TRADE'){if(d.pending||!d.pos)return`<div class="ve-act TRADE"><div class="h"><span class="ve-st TRADE">TRADE</span>شراء ${nm}</div><div class="l">ترند جديد بلّش عند آخر إغلاق. الدخول على افتتاح اليوم — ناطرين أول سعر.</div></div>`;
+    const p=d.pos;return`<div class="ve-act TRADE"><div class="h"><span class="ve-st TRADE">TRADE</span>شراء ${nm}</div>
+      <div class="l">الدخول المرجعي (افتتاح اليوم): <b>${veN(fp(p.E))}</b> · الـ stop: <b class="neg">${veN(fp(p.sl))}</b> (${veN('−'+fmt(p.risk/p.E*100,1)+'%')}) · السعر هلق ${veN(fp(d.price))} = ${veRc(d.rNow)}</div>${veSizeLine(d)}</div>`;}
+  if(d.state==='EXIT'){if(d.pending||!d.done)return`<div class="ve-act EXIT"><div class="h"><span class="ve-st EXIT">EXIT</span>خروج من ${nm}</div><div class="l">الترند خلص عند آخر إغلاق. الخروج على افتتاح اليوم — ناطرين أول سعر.</div></div>`;
+    const t=d.done;return`<div class="ve-act EXIT"><div class="h"><span class="ve-st EXIT">EXIT</span>خروج من ${nm}</div>
+      <div class="l">الترند خلص. الخروج المرجعي (افتتاح اليوم): <b>${veN(fp(t.X))}</b> · الدخول كان ${veN(fp(t.E))} بـ ${veN(veD(t.tE))} · النتيجة ${veRc(t.R)}</div></div>`;}
+  if(d.state==='STOP'){const t=d.done;return`<div class="ve-act STOP"><div class="h"><span class="ve-st STOP">STOP</span>${nm}: السعر لمس الـ stop اليوم</div>
+      <div class="l">الصفقة طلعت على <b>${veN(fp(t.X))}</b> · الدخول كان ${veN(fp(t.E))} بـ ${veN(veD(t.tE))} · النتيجة ${veRc(t.R)}. ما في رجعة على نفس الترند.</div></div>`;}
+  return'';}
+function veRowHtml(d,actDay){const nm=veName(d.sym);
+  if(d.state==='NODATA')return`<div class="ve-row dim"><span class="s">${nm}</span><span class="ve-st NODATA">NO DATA</span><span class="d">بلا بيانات: ${veEsc(d.err)}</span><span class="p">—</span></div>`;
+  let txt='';const p=d.pos;
+  if(d.state==='TRADE')txt=p?`دخول اليوم ${veN(fp(p.E))} · stop ${veN(fp(p.sl))} · هلق ${veRc(d.rNow)}`:'شراء على افتتاح اليوم';
+  else if(d.state==='HOLD')txt=`من ${veN(veD(p.tE))} (${veN(d.days)} يوم) · دخول ${veN(fp(p.E))} · stop ${veN(fp(p.sl))} · هلق ${veRc(d.rNow)}`+(p.tE<actDay?'<span class="ve-tag">قبل التفعيل</span>':'');
+  else if(d.state==='EXIT')txt=d.done?`خروج على افتتاح اليوم ${veN(fp(d.done.X))} · النتيجة ${veRc(d.done.R)}`:'الترند خلص: خروج على افتتاح اليوم';
+  else if(d.state==='STOP')txt=`لمس الـ stop ${veN(fp(d.done.X))} · النتيجة ${veRc(d.done.R)}`;
+  else if(d.state==='WAIT')txt='الترند طالع بس دخوله فات. ناطرين ترند جديد.';
+  else txt=d.trend===-1?'ترند نازل — برّا السوق':'بلا ترند';
+  if(d.warn)txt+='<span class="ve-tag" title="'+veEsc(d.warn)+'">⚠️ السعر ما تحدّث</span>';
+  return`<div class="ve-row${d.state==='NOTRADE'?' dim':''}"><span class="s">${nm}</span><span class="ve-st ${d.state}">${d.state==='NOTRADE'?'NO TRADE':d.state}</span><span class="d">${txt}</span><span class="p">${fp(d.price)}</span></div>`;}
+/* حركة القاعدة بآخر 7 أيام (غير اليوم): إذا فاتك يوم بتشوف شو دخل وشو طلع. محسوبة من الشموع نفسها، بلا أي شي محفوظ. */
+function veRecent(D,today){if(today==null)today=Math.floor(veNow()/86400e3);const ev=[];
+  for(const d of D){if(!d||d.state==='NODATA')continue;const add=(day,kind,t)=>{if(day<today&&day>=today-7)ev.push({day,kind,sym:d.sym,t});};
+    for(const t of d.trades||[]){if(t.dir!==1)continue;add(Math.floor(t.tE/VE.DAY),'TRADE',t);add(Math.floor((t.reason==='sl'?t.tX-VE.DAY:t.tX)/VE.DAY),t.reason==='sl'?'STOP':'EXIT',t);}
+    if(d.openPos&&d.openPos.dir===1)add(Math.floor(d.openPos.tE/VE.DAY),'TRADE',d.openPos);}
+  return ev.sort((a,b)=>b.day-a.day||VE_ORDER[a.kind]-VE_ORDER[b.kind]||(a.sym<b.sym?-1:a.sym>b.sym?1:0));}
+const veRecentChip=e=>`<span class="chip"><span class="ve-st ${e.kind}">${e.kind}</span>${veName(e.sym)} · ${veN(veD(e.day*VE.DAY).slice(0,5))} · ${e.kind==='TRADE'?'دخول '+veN(fp(e.t.E)):veRc(e.t.R)}</span>`;
+function veCounts(D){const c={TRADE:0,EXIT:0,STOP:0,HOLD:0,WAIT:0,NOTRADE:0,NODATA:0};for(const d of D)c[d.state]++;return c;}
+function veStatusHtml(){const n=VE.UNI.length,out=[];
+  if(VE.loading)out.push(`<span class="chip">⏳ عم جيب الشموع اليومية… ${veN(VE.prog+'/'+n)}</span>`);
+  else if(VE.at)out.push(`<span class="chip ${VE.okN===n?'pos':'neg'}">${VE.okN===n?'✅':'⚠️'} البيانات: <b>${VE.okN}/${n}</b> · ${ago(VE.at)}</span>`);
+  if(VE.err&&!VE.loading)out.push(`<span class="chip neg">⚠️ ${veEsc(VE.err)}</span>`);
+  if(VE.at&&!VE.loading&&VE.okN&&!VE.timeOk)out.push(`<span class="chip neu" title="ما وصل وقت Binance، فآخر شمعة محسوبة جارية وما بتنحسب مسكّرة">⚠️ وقت Binance ما وصل — القرار على آخر شمعة مسكّرة أكيدة</span>`);
+  const any=VE.UNI.map(s=>VE.data[s]).find(x=>x&&x.dec);
+  if(any)out.push(`<span class="chip">آخر إغلاق يومي: <b>${new Date(any.dec.lastT*1000).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</b></span>`);
+  out.push(`<span class="chip">الإغلاق الجاي بعد <b id="veNext">—</b></span>`);
+  out.push(VE.codeOk===true?`<span class="chip pos" title="كود المحرّك مطابق لبصمة الاختبار">🔒 الكود مطابق للاختبار · <b>${VE.HASH.slice(0,12)}</b></span>`:VE.codeOk===false?`<span class="chip neg">⛔ كود المحرّك مختلف عن الاختبار — ما تعتمد عليه</span>`:`<span class="chip" title="المتصفّح ما قدر يحسب البصمة">🔒 قواعد v${VE.RULES}</span>`);
+  return out.join('');}
+function veRenderStatus(){const s=$('veStatus');if(s)s.innerHTML=veStatusHtml();veTickText();}
+function veTickText(){const el=$('veNext');if(!el)return;const n=veNow(),ms=(Math.floor(n/86400e3)+1)*86400e3-n,h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),s=Math.floor(ms%60e3/1000);el.textContent=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function veLedgerStats(L,D){const cl=L.items.filter(x=>x.R!=null),op=L.items.filter(x=>x.R==null),w=cl.filter(x=>x.R>0),net=cl.reduce((a,x)=>a+x.R,0);let openR=0;
+  for(const it of op){const d=D.find(q=>q.sym===it.sym);if(d&&d.price)openR+=(d.price-it.E)/it.risk;}
+  return{n:cl.length,open:op.length,wr:cl.length?w.length/cl.length*100:null,avg:cl.length?net/cl.length:null,net,openR,late:L.items.filter(x=>x.mode==='late').length};}
+function veRender(){
+  const D=veDecs(),c=veCounts(D),have=D.some(d=>d.state!=='NODATA'),acts=D.filter(d=>d.state==='TRADE'||d.state==='EXIT'||d.state==='STOP').sort((a,b)=>VE_ORDER[a.state]-VE_ORDER[b.state]);
+  const actDay=veActDay(),L=veLedger(),st=veLedgerStats(L,D);
+  const down=D.filter(d=>d.state==='NOTRADE'&&d.trend===-1).length,inPos=c.HOLD+c.TRADE;
+  const actsHtml=acts.length?`<div class="ve-acts">${acts.map(veActHtml).join('')}</div>`:(have?`<div class="note" style="margin-top:0"><b>ما في إشارة جديدة اليوم.</b> هيدا الطبيعي: بالمعدل حوالي 7 إشارات بالشهر على الـ 13 عملة، وآخر سنة 4 أو 5.${inPos?'':` <b>ولا صفقة مفتوحة هلق</b>${down?`: ${veN(down)} من ${veN(VE.UNI.length)} بترند نازل، يعني برّا السوق.`:'.'}`}</div>`:'');
+  const rec=have?veRecent(D):[],recHead='<small>شو صار بآخر 7 أيام — للمتابعة إذا فاتك يوم، مش إشارة جديدة</small>';
+  const recHtml=!have?'':rec.length?`<div class="ve-recent">${recHead}<div class="chips">${rec.map(veRecentChip).join('')}</div></div>`:`<div class="ve-recent">${recHead}<div class="muted">ولا دخول ولا خروج.</div></div>`;
+  const cnt=k=>`<div class="${c[k]&&k==='TRADE'?'on':c[k]&&k==='EXIT'?'warn':c[k]&&k==='STOP'?'bad':''}"><b>${c[k]}</b><small>${k==='NOTRADE'?'NO TRADE':k}</small></div>`;
+  /* الرئيسية */
+  const hb=$('veHomeBox');
+  if(hb)hb.innerHTML=!have?(VE.loading?`<div class="muted">⏳ عم جيب الشموع اليومية… ${VE.prog}/${VE.UNI.length}</div>`:`<div class="muted">⚠️ ${veEsc(VE.err||'بانتظار البيانات')}</div>`):
+    `${actsHtml}${rec.length?`<div class="ve-recent">${recHead}<div class="chips">${rec.slice(0,3).map(veRecentChip).join('')}${rec.length>3?`<span class="chip">+${rec.length-3} بصفحة المحرّك</span>`:''}</div></div>`:''}<div class="chips" style="margin-top:8px">${['TRADE','EXIT','STOP','HOLD','WAIT','NOTRADE'].filter(k=>c[k]).map(k=>`<span class="chip"><span class="ve-st ${k}" style="min-width:0;margin-left:6px">${k==='NOTRADE'?'NO TRADE':k}</span>${c[k]}</span>`).join('')}${c.NODATA?`<span class="chip neg">بلا بيانات ${c.NODATA}</span>`:''}<span class="chip">السجل: ${st.n}/${VE.TARGET}</span></div>`;
+  /* صفحة المحرّك */
+  if(!$('veRows'))return;
+  veRenderStatus();
+  $('veCount').innerHTML=have?['TRADE','EXIT','STOP','HOLD','WAIT','NOTRADE'].map(cnt).join(''):'';
+  $('veActs').innerHTML=actsHtml+recHtml;
+  $('veRows').innerHTML=D.slice().sort((a,b)=>VE_ORDER[a.state]-VE_ORDER[b.state]||a.i-b.i).map(d=>veRowHtml(d,actDay)).join('');
+  /* حجم الصفقة */
+  const cfg=veCfg(),acc=+cfg.acc||0,rp=+cfg.riskPct||0.5,ai=$('veAcc'),ri=$('veRisk');
+  if(ai&&document.activeElement!==ai)ai.value=acc||'';if(ri&&document.activeElement!==ri)ri.value=rp;
+  $('veSizeOut').innerHTML=acc>0?`مخاطرة كل صفقة: <b class="ve-n">$${fmt(acc*rp/100,2)}</b> (${veN(rp+'%')} من ${veN('$'+fmt(acc,0))}). أسوأ تراجع بالاختبار (36R) بيساوي حوالي <b class="${rp>1?'neg':''}">${veN(fmt(36*rp,0)+'%')}</b> من الحساب${rp>1?' — كتير، نزّل النسبة.':'.'}`+(rp<=VE.RISK_CASH?` أكتر cash انحجز بالصفقات المفتوحة سوا بالاختبار: حوالي <b>${veN(fmt(VE.CASH1*rp,0)+'%')}</b> من الحساب.`:` <b class="neg">على هالنسبة الـ cash ما بيكفّي لكل الإشارات</b>: بالاختبار احتاجت الصفقات المفتوحة سوا لحدّ ${veN(fmt(VE.CASH1*rp,0)+'%')} من الحساب. خلّيها ${veN(VE.RISK_CASH+'%')} أو أقل.`):'اكتب حجم الحساب ليطلع حجم كل صفقة مع الإشارة.';
+  /* السجل */
+  const kv=(k,v,s)=>`<div><small>${k}</small><b>${v}</b><span>${s}</span></div>`;
+  $('veLedgerStats').innerHTML=kv('إشارات مسكّرة',st.n+' / '+VE.TARGET,st.open?st.open+' مفتوحة هلق':'ولا وحدة مفتوحة')+kv('الرابحة',st.wr==null?'—':fmt(st.wr,0)+'%','بالاختبار 23%')+kv('متوسط الصفقة',st.avg==null?'—':veR(st.avg),'بالاختبار +0.30R بلا أحسن 5')+kv('الصافي',st.n?veR(st.net):'—',st.open?'المفتوحة هلق '+veR(st.openR):'على سعر الافتتاح');
+  const pb=$('veLedgerProg');if(pb&&pb.firstElementChild)pb.firstElementChild.style.width=Math.min(100,st.n/VE.TARGET*100)+'%';
+  const items=L.items.slice().sort((a,b)=>b.tE-a.tE);
+  $('veLedgerRows').innerHTML=items.length?items.map(it=>{const d=D.find(q=>q.sym===it.sym),open=it.R==null,rn=open&&d&&d.price?(d.price-it.E)/it.risk:null;
+    return`<div class="ve-row"><span class="s">${veName(it.sym)}</span><span class="ve-st ${open?'HOLD':it.reason==='sl'?'STOP':'EXIT'}">${open?'OPEN':it.reason==='sl'?'STOP':'CLOSED'}</span><span class="d">دخول ${veN(veD(it.tE))} على ${veN(fp(it.E))} · stop ${veN(fp(it.sl))}${open?'':` · خروج ${veN(veD(it.tX-(it.reason==='sl'?VE.DAY:0)))} على ${veN(fp(it.X))}`}${it.mode==='late'?'<span class="ve-tag">متأخرة</span>':''}${it.drift?'<span class="ve-tag" title="إعادة الحساب من الشموع اختلفت عن المكتوب — الأصل محفوظ">⚠️ اختلاف</span>':''}</span><span class="p">${open?(rn==null?'—':veRc(rn)):veRc(it.R)}</span></div>`;}).join('')
+    :`<div class="muted">بعد ما في إشارات مسجّلة من تاريخ التفعيل${isFinite(actDay)?' ('+veD(actDay)+')':''}. أول إشارة بتنكتب لحالها لما يبلّش ترند جديد.</div>`;
+  /* آخر صفقات القاعدة */
+  const hist=[];for(const d of D)if(d.trades)for(const t of d.trades)hist.push(Object.assign({sym:d.sym},t));hist.sort((a,b)=>b.tX-a.tX);
+  $('veHistRows').innerHTML=hist.length?hist.slice(0,14).map(t=>`<div class="ve-row${t.R<=0?' dim':''}"><span class="s">${veName(t.sym)}</span><span class="ve-st ${t.reason==='sl'?'STOP':'EXIT'}">${t.reason==='sl'?'STOP':'CLOSED'}</span><span class="d">${veN(veD(t.tE))} ← ${veN(veD(t.tX-(t.reason==='sl'?VE.DAY:0)))} · ${veN(t.bars)} يوم · دخول ${veN(fp(t.E))} · خروج ${veN(fp(t.X))}</span><span class="p">${veRc(t.R)}</span></div>`).join(''):'<div class="muted">بانتظار البيانات…</div>';
+}
+function veCsv(){const L=veLedger(),iso=t=>t?new Date(t*1000).toISOString().slice(0,10):'';
+  dlText('fam_flow_signals_'+new Date().toISOString().slice(0,10)+'.csv','symbol,entry_date,entry,stop,risk,exit_date,exit,R,reason,recorded\n'+L.items.slice().sort((a,b)=>a.tE-b.tE).map(it=>[it.sym,iso(it.tE),it.E,it.sl,it.risk,iso(it.tX),it.X==null?'':it.X,it.R==null?'':it.R,it.reason||'open',it.mode].join(',')).join('\n')+'\n','text/csv;charset=utf-8');}
+
+/* ---------- الفحص الذاتي (بينضاف على فحص البرنامج) ---------- */
+function veSelfTest(t){
+  const T0=1483228800,flat=(n,p,w)=>Array.from({length:n},(_,i)=>({t:T0+i*86400,o:p,h:p+w,l:p-w,c:p})),add=(b,o,h,l,c)=>{b.push({t:T0+b.length*86400,o,h,l,c});return b;},nxt=(b,o,h,l,c)=>({t:T0+b.length*86400,o,h,l,c});
+  t('v12 المحرّك المثبت: نفس قواعد الاختبار v2.0 (EMA 20/50 · stop 3×ATR · تحمية 150 يوم · spot)',()=>({ok:typeof TR==='object'&&TR.RULES_VERSION==='2.0'&&TR.DEF.emaF===20&&TR.DEF.emaS===50&&TR.DEF.stopAtr===3&&TR.DEF.atrN===14&&TR.DEF.warm===150&&TR.DEF.feeL===0.001&&TR.DEF.slip===0.0002&&TR.DEF.fundL===false,info:'قواعد v'+TR.RULES_VERSION}));
+  t('v12 القرار: ترند جديد → TRADE على افتتاح اليوم → HOLD → EXIT لما يخلص الترند',()=>{
+    const b=add(flat(200,100,3),100,110,100,110),E=110*1.0002,risk=3*(13*6+10)/14;
+    const a0=veEval('X',b,null),a1=veEval('X',b,nxt(b,110,112,109,111));add(b,110,112,109,111);
+    const a2=veEval('X',b,nxt(b,111,111,108,108.5));add(b,111,111,108,108.5);add(b,108.5,109,100.2,100.3);
+    const a3=veEval('X',b,nxt(b,100,100.5,99.5,100)),X=100*0.9998,R=((X-E)-0.001*E-0.001*X)/risk;
+    return{ok:a0.state==='TRADE'&&a0.pending&&a1.state==='TRADE'&&Math.abs(a1.pos.E-E)<1e-9&&Math.abs(a1.pos.sl-(E-risk))<1e-9&&a2.state==='HOLD'&&a2.days===2&&a3.state==='EXIT'&&a3.done.reason==='flip'&&Math.abs(a3.done.R-R)<1e-9,info:'دخول '+E.toFixed(3)+' · خروج '+R.toFixed(3)+'R'};});
+  t('v12 الـ stop: لمسة اليوم بتطلّع الصفقة (STOP)، وبعدها ما في رجعة على نفس الترند (WAIT)',()=>{
+    const b=add(flat(200,100,0.5),100,110,100,110),s=veEval('X',b,nxt(b,110,110,90,104));add(b,110,110,90,104);const w=veEval('X',b,nxt(b,104,106,103,105));
+    return{ok:s.state==='STOP'&&s.done.reason==='sl'&&s.done.R<-1&&w.state==='WAIT'&&w.trend===1&&!w.pos,info:'stop '+s.done.R.toFixed(2)+'R'};});
+  t('v12 بلا بيع: الترند النازل = NO TRADE، والمحرّك ما بيفتح Short',()=>{
+    const b=flat(200,100,3);let p=100;for(let i=0;i<60;i++){const o=p;p*=0.985;add(b,o,o*1.004,p*0.996,p);}const d=veEval('X',b,null);
+    return{ok:d.state==='NOTRADE'&&d.trend===-1&&d.trades.every(x=>x.dir===1)&&!d.openPos,info:d.trades.length+' صفقات، ولا Short'};});
+  t('v12 السجل append-only: الإشارة بتنكتب مرة، بتتسكّر مرة، وأي اختلاف لاحق بينعلّم وما بيغيّر المكتوب',()=>{
+    const L={v:1,items:[]},pos={dir:1,tE:1000*86400,E:100,sl:85,risk:15},now=1000*86400e3+3600e3;
+    veLedgerApply(L,'X',[],pos,0,now);const s1=JSON.stringify(L);veLedgerApply(L,'X',[],pos,0,now+5e6);const same=JSON.stringify(L)===s1;
+    veLedgerApply(L,'X',[Object.assign({tX:1010*86400,X:130,R:1.9,reason:'flip'},pos)],null,0,now+9e8);const r1=L.items[0].R;
+    veLedgerApply(L,'X',[Object.assign({tX:1010*86400,X:140,R:2.6,reason:'flip'},pos)],null,0,now+9.5e8);
+    veLedgerApply(L,'X',[{dir:1,tE:10,E:1,sl:.8,risk:.2,tX:20,X:1,R:0,reason:'flip'}],null,500*86400,now);
+    return{ok:same&&L.items.length===1&&L.items[0].mode==='live'&&r1===1.9&&L.items[0].R===1.9&&L.items[0].drift==='R',info:'إشارة وحدة، R محفوظة، واختلاف معلَّم'};});
+  t('v12 السجل والمزامنة: إذا انكتبت فوقه نسخة أنقص، اتحاد النسختين بيرجّع كل إشارة مكتوبة وأول كتابة بتضل',()=>{
+    const A={v:1,items:[{id:'X|1',sym:'X',tE:1,E:10,sl:8,risk:2,seenAt:100,mode:'live'},{id:'X|2',sym:'X',tE:2,E:11,sl:9,risk:2,seenAt:200,mode:'live',tX:9,X:13,R:1,reason:'flip',closedAt:900}]},
+      B={v:1,items:[{id:'X|2',sym:'X',tE:2,E:11,sl:9,risk:2,seenAt:500,mode:'late'},{id:'X|3',sym:'X',tE:3,E:12,sl:10,risk:2,seenAt:300,mode:'live'}]},M=veLedgerMerge(B,A),M2=veLedgerMerge(A,B),two=M.items.find(x=>x.id==='X|2');
+    return{ok:M.items.length===3&&two.mode==='live'&&two.seenAt===200&&two.R===1&&JSON.stringify(M)===JSON.stringify(M2)&&JSON.stringify(veLedgerMerge(M,null,A))===JSON.stringify(M),info:'3 إشارات من نسختين، والترتيب ما بيفرق'};});
+  t('v12 الساعة: الشمعة بتتسكّر على وقت Binance؛ وبلا وقته آخر شمعة بتضل جارية مهما كانت ساعة الجهاز',()=>{
+    const raw=[[0,'1','2','1','2','0',86399999],[86400000,'2','3','2','3','0',172799999],[172800000,'3','4','3','4','0',259199999]];
+    const a=veParse(raw,200000000,true),b=veParse(raw,999999999999,false),c=veParse(raw,999999999999,true);
+    return{ok:a.closed.length===2&&a.live&&a.live.t===172800&&b.closed.length===2&&b.live&&b.live.t===172800&&c.closed.length===3&&c.live===null,info:'ساعة جهاز غلط ما بتسكّر شمعة'};});
+  t('v12 الحجم: بينحسب على السعر هلق — الخسارة عند الـ stop ما بتتخطّى المبلغ المكتوب، والكمية ما بتكبر عن كمية الافتتاح',()=>{
+    const pos={E:100,sl:85,risk:15},z=px=>veSize({pos,price:px},1000,1),a=z(100),b=z(110),c=z(90),e=z(86);
+    return{ok:Math.abs(a.q-10/15)<1e-12&&Math.abs(a.real-10)<1e-9&&Math.abs(b.q-0.4)<1e-12&&Math.abs(b.real-10)<1e-9&&b.above&&b.not<a.not&&Math.abs(c.q-a.q)<1e-12&&c.real<10&&c.not<a.not&&Math.abs(e.q-a.q)<1e-12&&e.real<1&&veSize({pos,price:100},0,1)===null&&veSize({price:100},1000,1)===null&&veQty(0.000464)==='0.000464',info:'فوق الافتتاح '+b.q.toFixed(3)+' بدل '+a.q.toFixed(3)+' · تحته نفس الكمية'};});
+  t('v12 آخر 7 أيام: الدخول والخروج اللي فاتوا بيضلّوا مبيّنين، وحركة اليوم ما بتتكرّر',()=>{
+    const b=add(flat(200,100,3),100,110,100,110);add(b,110,112,109,111);add(b,111,111,108,108.5);add(b,108.5,109,100.2,100.3);
+    const lv=nxt(b,100,100.5,99.5,100),d=veEval('X',b,lv),day=Math.floor(lv.t/86400),r1=veRecent([d],day+1),r0=veRecent([d],day),r9=veRecent([d],day+12),rn=veRecent([{state:'NODATA',sym:'X'}],day+1);
+    return{ok:d.state==='EXIT'&&r1.length===2&&r1[0].kind==='EXIT'&&r1[0].day===day&&r1[1].kind==='TRADE'&&r1[1].day===day-3&&r0.length===1&&r0[0].kind==='TRADE'&&r9.length===0&&rn.length===0,info:r1.map(e=>e.kind).join(' ← ')};});
+}
+
+/* ---------- تشغيل ---------- */
+(function(){
+  try{const ho=$('veHomeOpen');if(ho)ho.onclick=()=>{showTab('engine');window.scrollTo({top:0});};
+    const rf=$('veRefresh');if(rf)rf.onclick=()=>{if(VE.loading)return;veLoad(false).catch(()=>{});};
+    const cs=$('veCsv');if(cs)cs.onclick=()=>{try{veCsv();}catch(e){}};
+    const onCfg=()=>{const c=veCfg();c.acc=Math.max(0,+$('veAcc').value||0);c.riskPct=Math.min(5,Math.max(0.05,+$('veRisk').value||0.5));veCfgSave(c);try{veRender();}catch(e){}};
+    ['veAcc','veRisk'].forEach(id=>{const el=$(id);if(el)el.onchange=onCfg;});
+    document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-t="engine"],[data-mt="engine"],[data-ve-open]');if(b){if(b.hasAttribute('data-ve-open'))showTab('engine');setTimeout(()=>{try{veRender();}catch(x){}},0);}});
+    try{H_NAME.engine='✅ المحرّك المثبت — شموع يومية';}catch(e){}
+    VE.day=Math.floor(veNow()/86400e3);veRender();veVerifyCode();
+    setTimeout(()=>veLoad(false).catch(()=>{}),2500);
+    /* العدّاد كل ثانية؛ وأول ما يتغيّر اليوم (UTC) الصفحة بتنرسم من جديد، فقرار مبارح ما بيضل معروض ولا دقيقة كأنه قرار اليوم */
+    setInterval(()=>{veTickText();const dn=Math.floor(veNow()/86400e3);if(dn!==VE.day){VE.day=dn;try{veRender();}catch(e){}}},1000);
+    /* إعادة التحميل: كامل بعد ما تسكّر شمعة اليوم، وخفيف كل 5 دقايق والصفحة مفتوحة، وكل دقيقة إذا ما وصل شي */
+    const sched=()=>{try{if(VE.loading)return;const now=veNow();
+        if(VE.liveT&&now>=(VE.liveT+VE.DAY)*1000+20e3){if(Date.now()-VE.lastTry>60e3)veLoad(false).catch(()=>{});}
+        else if(!VE.okN&&Date.now()-VE.at>60e3)veLoad(false).catch(()=>{});
+        else if(VE.okN&&!document.hidden&&Date.now()-VE.at>300e3)veLoad(VE.okN===VE.UNI.length).catch(()=>{});
+      }catch(e){}};
+    setInterval(sched,15e3);
+    /* الرجعة عالتطبيق بعد غياب (الموبايل بيوقّف المؤقّتات والصفحة بالخلفية): رسم فوري وفحص فوري بدل ما ننطر الدور */
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{veRender();}catch(e){}sched();});
+  }catch(e){try{logErr('engine',e);}catch(x){}}
+})();
 </script>
 </body>
 </html>
